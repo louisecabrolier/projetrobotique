@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>Rapport Mini-Projet GEI 845 — Marche Dynamique Darwin-OP</title>
+<style>
+  @page {
+    size: letter;
+    margin: 18mm 16mm 18mm 16mm;
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: #1e293b;
+    font-size: 9.8pt;
+    line-height: 1.48;
+    margin: 0;
+    padding: 0;
+  }
+  .cover-banner {
+    background: linear-gradient(135deg, #0f294a 0%, #1e4b85 100%);
+    color: #ffffff;
+    padding: 22px 26px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+  }
+  .cover-kicker {
+    font-size: 8.5pt;
+    letter-spacing: 1.4px;
+    text-transform: uppercase;
+    color: #93c5fd;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .cover-title {
+    font-size: 19pt;
+    font-weight: 700;
+    line-height: 1.2;
+    margin: 0 0 8px 0;
+  }
+  .cover-sub {
+    font-size: 10pt;
+    color: #e2e8f0;
+    margin: 0;
+  }
+  .kpi-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .kpi-card {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    border-top: 3px solid #1e4b85;
+    border-radius: 6px;
+    padding: 9px 11px;
+    text-align: center;
+  }
+  .kpi-val {
+    font-size: 13pt;
+    font-weight: 700;
+    color: #0f294a;
+  }
+  .kpi-lbl {
+    font-size: 7.8pt;
+    color: #475569;
+    margin-top: 2px;
+  }
+  h2 {
+    color: #0f294a;
+    font-size: 12.5pt;
+    border-bottom: 2px solid #1e4b85;
+    padding-bottom: 3px;
+    margin: 16px 0 8px 0;
+    page-break-after: avoid;
+  }
+  h3 {
+    color: #1e4b85;
+    font-size: 10.5pt;
+    margin: 11px 0 5px 0;
+    page-break-after: avoid;
+  }
+  p {
+    margin: 0 0 7px 0;
+    text-align: justify;
+  }
+  ul, ol {
+    margin: 4px 0 8px 0;
+    padding-left: 18px;
+  }
+  li {
+    margin-bottom: 3px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 12px 0;
+    font-size: 8.8pt;
+    page-break-inside: avoid;
+  }
+  th {
+    background-color: #0f294a;
+    color: #ffffff;
+    font-weight: 600;
+    text-align: left;
+    padding: 6px 8px;
+  }
+  td {
+    padding: 5px 8px;
+    border-bottom: 1px solid #e2e8f0;
+  }
+  tr:nth-child(even) td {
+    background-color: #f8fafc;
+  }
+  .eq-box {
+    background: #f1f5f9;
+    border-left: 3.5px solid #1e4b85;
+    padding: 8px 12px;
+    margin: 7px 0 10px 0;
+    border-radius: 0 5px 5px 0;
+    font-family: "Cambria Math", "Times New Roman", serif;
+    font-size: 10pt;
+    page-break-inside: avoid;
+  }
+  .eq-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 2px 0;
+  }
+  .eq-num {
+    color: #64748b;
+    font-size: 8.5pt;
+    font-family: "Segoe UI", sans-serif;
+  }
+  .code-block {
+    background: #0f172a;
+    color: #e2e8f0;
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 8.2pt;
+    padding: 8px 11px;
+    border-radius: 5px;
+    margin: 5px 0 9px 0;
+    white-space: pre-wrap;
+    page-break-inside: avoid;
+  }
+  .callout {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-left: 4px solid #2563eb;
+    padding: 8px 11px;
+    border-radius: 5px;
+    margin: 8px 0 10px 0;
+    font-size: 9.2pt;
+    page-break-inside: avoid;
+  }
+  .callout-warn {
+    background: #fffbeb;
+    border: 1px solid #fde68a;
+    border-left: 4px solid #d97706;
+  }
+  .fig-box {
+    text-align: center;
+    margin: 10px 0 12px 0;
+    page-break-inside: avoid;
+  }
+  .fig-box img {
+    max-width: 100%;
+    height: auto;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+  }
+  .fig-cap {
+    font-size: 8.4pt;
+    color: #475569;
+    font-style: italic;
+    margin-top: 4px;
+  }
+  .page-break {
+    page-break-before: always;
+  }
+  code {
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+    font-family: "Consolas", monospace;
+    font-size: 8.6pt;
+    color: #0f294a;
+  }
+</style>
+</head>
+<body>
+
+<div class="cover-banner">
+  <div class="cover-kicker">Université de Sherbrooke · Faculté de Génie · GEI 845 : Robotique Humanoïde</div>
+  <h1 class="cover-title">Commande et Simulation de la Marche Dynamique du Robot Humanoïde Darwin-OP</h1>
+  <p class="cover-sub">Planification ZMP, Contrôle Prédictif (LIPM Preview Control), Cinématique Inverse 6-DDL et Validation ROS 2 Jazzy / Gazebo Harmonic</p>
+</div>
+
+<div class="kpi-grid">
+  <div class="kpi-card">
+    <div class="kpi-val">6 pas (12,5 cm)</div>
+    <div class="kpi-lbl">Marche en ligne droite<br>(5 pas + 1 pas d'arrêt)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-val">100 Hz · 690 pts</div>
+    <div class="kpi-lbl">Pas de temps Δt = 0,01 s<br>(Durée totale 6,89 s)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-val">Z<sub>pied</sub> = 15 mm</div>
+    <div class="kpi-lbl">Polynôme degré 4<br>(Contrainte ≤ 30 mm)</div>
+  </div>
+  <div class="kpi-card">
+    <div class="kpi-val">0,0044 rad</div>
+    <div class="kpi-lbl">RMSE global mesuré<br>(Gazebo vs consigne)</div>
+  </div>
+</div>
+
+<h2>1. Introduction et Architecture du Système</h2>
+<p>
+  Ce mini-projet vise à concevoir, implémenter et valider une chaîne complète de génération et d'exécution de marche bipède dynamiquement stable pour le robot humanoïde <strong>ROBOTIS DARwIn-OP</strong>. L'approche s'appuie sur le formalisme de Kajita et al. (<em>Introduction to Humanoid Robotics</em>) : génération de trajectoires du Centre de Masse (CoM) par contrôle prédictif du pendule inversé linéaire (LIPM), interpolation polynomiale des pieds en vol et résolution analytique de la cinématique inverse (IK) des deux jambes à 6 degrés de liberté (DDL).
+</p>
+
+<div class="fig-box">
+  <svg width="100%" height="92" viewBox="0 0 760 92" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <marker id="arr" markerWidth="8" markerHeight="8" refX="7" refY="3" orient="auto">
+        <path d="M0,0 L0,6 L7,3 z" fill="#1e4b85"/>
+      </marker>
+    </defs>
+    <rect x="4" y="14" width="122" height="62" rx="6" fill="#eff6ff" stroke="#1e4b85" stroke-width="1.5"/>
+    <text x="65" y="36" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f294a">1. Empreintes &amp; ZMP</text>
+    <text x="65" y="51" text-anchor="middle" font-size="8.5" fill="#334155">Simple / Double appui</text>
+    <text x="65" y="64" text-anchor="middle" font-size="8" fill="#64748b">darwin.urdf</text>
+    <line x1="126" y1="45" x2="148" y2="45" stroke="#1e4b85" stroke-width="1.6" marker-end="url(#arr)"/>
+
+    <rect x="152" y="14" width="132" height="62" rx="6" fill="#eff6ff" stroke="#1e4b85" stroke-width="1.5"/>
+    <text x="218" y="36" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f294a">2. LIPM Preview</text>
+    <text x="218" y="51" text-anchor="middle" font-size="8.5" fill="#334155">Riccati + CoM (X, Y)</text>
+    <text x="218" y="64" text-anchor="middle" font-size="8" fill="#64748b">N_L = 160 (1,6 s)</text>
+    <line x1="284" y1="45" x2="306" y2="45" stroke="#1e4b85" stroke-width="1.6" marker-end="url(#arr)"/>
+
+    <rect x="310" y="14" width="132" height="62" rx="6" fill="#eff6ff" stroke="#1e4b85" stroke-width="1.5"/>
+    <text x="376" y="36" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f294a">3. Pieds &amp; IK 6-DDL</text>
+    <text x="376" y="51" text-anchor="middle" font-size="8.5" fill="#334155">Cubique X/Y · Deg. 4 Z</text>
+    <text x="376" y="64" text-anchor="middle" font-size="8" fill="#64748b">dynamic_test.txt</text>
+    <line x1="442" y1="45" x2="464" y2="45" stroke="#1e4b85" stroke-width="1.6" marker-end="url(#arr)"/>
+
+    <rect x="468" y="14" width="134" height="62" rx="6" fill="#f0fdf4" stroke="#15803d" stroke-width="1.5"/>
+    <text x="535" y="36" text-anchor="middle" font-size="10" font-weight="bold" fill="#14532d">4. ROS 2 + Gazebo</text>
+    <text x="535" y="51" text-anchor="middle" font-size="8.5" fill="#334155">dynamic_walk (100 Hz)</text>
+    <text x="535" y="64" text-anchor="middle" font-size="8" fill="#64748b">25 contrôleurs actifs</text>
+    <line x1="602" y1="45" x2="624" y2="45" stroke="#1e4b85" stroke-width="1.6" marker-end="url(#arr)"/>
+
+    <rect x="628" y="14" width="128" height="62" rx="6" fill="#fef2f2" stroke="#b91c1c" stroke-width="1.5"/>
+    <text x="692" y="36" text-anchor="middle" font-size="10" font-weight="bold" fill="#7f1d1d">5. Supervision</text>
+    <text x="692" y="51" text-anchor="middle" font-size="8.5" fill="#334155">jointSubscriber</text>
+    <text x="692" y="64" text-anchor="middle" font-size="8" fill="#64748b">robot_state.txt</text>
+  </svg>
+  <div class="fig-cap">Architecture complète du pipeline hors-ligne (Python) et de la boucle de simulation/mesure (ROS 2 Jazzy &amp; Gazebo Harmonic).</div>
+</div>
+
+<h2>2. Modélisation Géométrique du Darwin-OP</h2>
+<p>
+  Les longueurs segmentaires et les orientations articulaires ont été extraites du modèle URDF officiel (<code>gei845_ws/src/darwin_description/urdf/darwin.urdf</code>). La hauteur maximale jambe tendue sous la hanche vaut <em>H</em><sub>max</sub> = 0,093 + 0,093 + 0,0335 = <strong>0,2195 m</strong>. Pour éviter toute singularité mécanique (genou tendu), la hauteur nominale du bassin est fixée à <em>z</em><sub>hip</sub> = 0,185 m.
+</p>
+
+<table>
+  <thead>
+    <tr>
+      <th>Paramètre</th>
+      <th>Symbole</th>
+      <th>Valeur</th>
+      <th>Rôle dans le modèle</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Longueur de la cuisse</td><td><code>L1</code></td><td>0,0930 m</td><td>Distance <code>MP_THIGH2</code> → <code>MP_TIBIA</code></td></tr>
+    <tr><td>Longueur du tibia</td><td><code>L2</code></td><td>0,0930 m</td><td>Distance <code>MP_TIBIA</code> → <code>MP_ANKLE1</code></td></tr>
+    <tr><td>Hauteur de cheville</td><td><code>foot_height</code></td><td>0,0335 m</td><td>Distance verticale entre l'axe de cheville et la semelle</td></tr>
+    <tr><td>Demi-écartement hanches</td><td><code>y_hip</code></td><td>0,0370 m</td><td>Décalage latéral des axes <code>j_pelvis_l/r</code> (±0,037 m)</td></tr>
+    <tr><td>Hauteur CoM (LIPM)</td><td><code>z_c</code></td><td>0,2000 m</td><td>Hauteur constante du pendule inversé linéaire</td></tr>
+    <tr><td>Hauteur pelvis (IK)</td><td><code>z_hip</code></td><td>0,1850 m</td><td>Hauteur nominale du bassin (&lt; 0,2195 m, genoux fléchis)</td></tr>
+    <tr><td>Paramètres de pas</td><td><code>stride_x</code>, <code>Z_pied</code></td><td>0,025 m / 0,015 m</td><td>Avancement par pas / élévation max (&lt; 0,03 m)</td></tr>
+    <tr><td>Cadencement</td><td><code>T_ss</code>, <code>T_ds</code>, <code>dt</code></td><td>0,50 s / 0,25 s / 0,01 s</td><td>Simple support, double support, fréquence 100 Hz</td></tr>
+  </tbody>
+</table>
+
+<h2>3. Planification ZMP, LIPM et Preview Control</h2>
+<p>
+  Le modèle du pendule inversé linéaire 3D (LIPM) suppose une hauteur constante <em>z<sub>c</sub></em> du centre de masse, ce qui découple la dynamique longitudinale (<em>x</em>) et latérale (<em>y</em>). La position du ZMP (<em>p<sub>x</sub></em>, <em>p<sub>y</sub></em>) est reliée au CoM par :
+</p>
+<div class="eq-box">
+  <div class="eq-row">
+    <span><i>p<sub>x</sub></i> = <i>x</i> − (<i>z<sub>c</sub></i> / <i>g</i>) · <i>ẍ</i> &nbsp;&nbsp;&nbsp;&nbsp; et &nbsp;&nbsp;&nbsp;&nbsp; <i>p<sub>y</sub></i> = <i>y</i> − (<i>z<sub>c</sub></i> / <i>g</i>) · <i>ÿ</i></span>
+    <span class="eq-num">(1)</span>
+  </div>
+</div>
+<p>
+  En discrétisant l'état <b>x</b><sub><i>k</i></sub> = [<i>x<sub>k</sub></i>, <i>ẋ<sub>k</sub></i>, <i>ẍ<sub>k</sub></i>]<sup>T</sup> avec le jerk comme entrée de commande <i>u<sub>k</sub></i> = d<sup>3</sup><i>x<sub>k</sub></i>/d<i>t</i><sup>3</sup> et en augmentant le système avec l'intégrateur de l'erreur ZMP <i>e<sub>k</sub></i> = <i>p<sub>k</sub></i> − <i>p</i><sub>ref,<i>k</i></sub>, le régulateur LQR avec prévisualisation (Preview Control) minimise le critère quadratique avec <i>Q<sub>e</sub></i> = 1,0, <i>R</i> = 10<sup>−6</sup> sur un horizon <i>N<sub>L</sub></i> = 160 échantillons (1,6 s) via l'équation algébrique de Riccati (<code>scipy.linalg.solve_discrete_are</code>) :
+</p>
+<div class="eq-box">
+  <div class="eq-row">
+    <span><i>u<sub>k</sub></i> = −<i>K<sub>s</sub></i> ∑<sub><i>i</i>=0..<i>k</i></sub> <i>e<sub>i</sub></i> − <b>K</b><sub><i>x</i></sub> <b>x</b><sub><i>k</i></sub> − ∑<sub><i>j</i>=1..<i>N<sub>L</sub></i></sub> <i>G<sub>d</sub></i>(<i>j</i>) · <i>p</i><sub>ref,<i>k</i>+<i>j</i></sub></span>
+    <span class="eq-num">(2)</span>
+  </div>
+</div>
+
+<div class="fig-box">
+  <img src="figures/zmp_com_xy.png" alt="Trajectoires ZMP et CoM">
+  <div class="fig-cap">Figure 1 : Suivi du ZMP de référence et trajectoires résultantes du CoM selon l'axe longitudinal X (haut) et latéral Y (bas).</div>
+</div>
+
+<div class="page-break"></div>
+
+<h2>4. Trajectoires des Pieds et Cinématique Inverse 6-DDL</h2>
+<p>
+  Pendant chaque phase de simple support (<i>T</i><sub>ss</sub> = 0,50 s, soit 50 échantillons), la variable normalisée <i>τ</i> ∈ [0, 1] paramètre la transition du pied oscillant selon un polynôme cubique en (<i>x</i>, <i>y</i>) à vitesses nulles aux bornes, et un polynôme de degré 4 en <i>z</i> atteignant <i>Z</i><sub>pied</sub> = 15 mm à mi-parcours :
+</p>
+<div class="eq-box">
+  <div class="eq-row">
+    <span><i>s</i><sub>3</sub>(<i>τ</i>) = 3<i>τ</i><sup>2</sup> − 2<i>τ</i><sup>3</sup> , &nbsp;&nbsp;&nbsp;&nbsp; <i>s</i><sub>4</sub>(<i>τ</i>) = 16 · <i>Z</i><sub>pied</sub> · <i>τ</i><sup>2</sup>(1 − <i>τ</i>)<sup>2</sup></span>
+    <span class="eq-num">(3)</span>
+  </div>
+</div>
+<p>
+  Pour chaque jambe (droite <i>s</i> = −1, gauche <i>s</i> = +1), la cinématique inverse analytique calcule le vecteur relatif hanche → cheville <b>d</b> = <b>p</b><sub>ankle</sub> − <b>p</b><sub>hip</sub> de norme <i>r</i> = min(‖<b>d</b>‖, <i>L</i><sub>1</sub> + <i>L</i><sub>2</sub> − 10<sup>−4</sup>), puis résout les 6 angles articulaires :
+</p>
+<div class="eq-box">
+  <div class="eq-row">
+    <span><i>q</i><sub>knee</sub> = arccos((<i>r</i><sup>2</sup> − <i>L</i><sub>1</sub><sup>2</sup> − <i>L</i><sub>2</sub><sup>2</sup>) / (2<i>L</i><sub>1</sub><i>L</i><sub>2</sub>)), &nbsp;&nbsp; <i>q</i><sub>hip,roll</sub> = atan2(<i>d<sub>y</sub></i>, −<i>d<sub>z</sub></i>), &nbsp;&nbsp; <i>q</i><sub>hip,pitch</sub> = −atan2(<i>d<sub>x</sub></i>, √(<i>d<sub>y</sub></i><sup>2</sup>+<i>d<sub>z</sub></i><sup>2</sup>)) − arcsin(<i>L</i><sub>2</sub> sin(<i>q</i><sub>knee</sub>)/<i>r</i>)</span>
+    <span class="eq-num">(4)</span>
+  </div>
+</div>
+<p>
+  L'adaptation aux repères URDF de Darwin-OP inverse les signes de tangage/genou entre la jambe droite et la jambe gauche, tout en appliquant un décalage nominal de roulis de <code>+0,3 rad</code> sur <code>thigh1</code> et <code>ankle2</code> (cohérent avec le nœud de référence <code>main.cpp</code>).
+</p>
+
+<div class="fig-box">
+  <img src="figures/feet_trajectories.png" alt="Trajectoires des pieds">
+  <div class="fig-cap">Figure 2 : Avancement longitudinal X (haut) et élévation verticale Z (bas, max 15 mm &lt; 30 mm) des pieds droit et gauche.</div>
+</div>
+
+<div class="fig-box">
+  <img src="figures/joint_angles_12dof.png" alt="Angles articulaires 12 DDL">
+  <div class="fig-cap">Figure 3 : Évolution temporelle des 12 consignes articulaires générées dans <code>dynamic_test.txt</code> (jambe droite et jambe gauche).</div>
+</div>
+
+<div class="page-break"></div>
+
+<h2>5. Validation sous ROS 2 Jazzy / Gazebo et Analyse Quantitative</h2>
+<p>
+  Le nœud C++ <code>jointSubscriber</code> (<code>gei845_ws/src/darwin_control/src/joint_subscriber.cpp</code>) souscrit au topic <code>/joint_states</code> et enregistre en continu l'horodatage et la position mesurée des 12 articulations des jambes dans <code>robot_state.txt</code>. Lors de l'essai enregistré, <strong>1 463 échantillons complets</strong> ont été capturés sur 14,62 s pendant que <code>dynamic_walk</code> exécutait la rampe initiale de 5 s puis les 688 pas de temps de marche (0,02 s à 6,89 s).
+</p>
+<p>
+  En alignant temporellement les mesures sur la consigne (décalage optimal Δ<i>t</i><sub>0</sub> = <strong>6,76 s</strong> correspondant à la posture initiale de 5 s et au délai de lancement entre les deux terminaux), on obtient une superposition quasi parfaite avec un <strong>RMSE global de 0,0044 rad</strong> (~0,25°).
+</p>
+
+<div class="fig-box">
+  <img src="../comparaison_consigne_mesure.png" alt="Comparaison consigne mesure alignée">
+  <div class="fig-cap">Figure 4 : Superposition temporellement alignée (Δt₀ = 6,76 s) entre consignes théoriques et mesures Gazebo sur les 12 articulations.</div>
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>Articulation (Droite)</th>
+      <th>RMSE (rad)</th>
+      <th>Erreur Max (rad)</th>
+      <th>Articulation (Gauche)</th>
+      <th>RMSE (rad)</th>
+      <th>Erreur Max (rad)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>j_pelvis_r</code> (Yaw)</td><td>0,0000</td><td>0,0000</td><td><code>j_pelvis_l</code> (Yaw)</td><td>0,0000</td><td>0,0000</td></tr>
+    <tr><td><code>j_thigh1_r</code> (Hip Roll)</td><td>0,0057</td><td>0,0155</td><td><code>j_thigh1_l</code> (Hip Roll)</td><td>0,0058</td><td>0,0155</td></tr>
+    <tr><td><code>j_thigh2_r</code> (Hip Pitch)</td><td>0,0028</td><td>0,0131</td><td><code>j_thigh2_l</code> (Hip Pitch)</td><td>0,0033</td><td>0,0186</td></tr>
+    <tr><td><code>j_tibia_r</code> (Knee Pitch)</td><td>0,0047</td><td>0,0211</td><td><code>j_tibia_l</code> (Knee Pitch)</td><td>0,0060</td><td>0,0369</td></tr>
+    <tr><td><code>j_ankle1_r</code> (Ankle Pitch)</td><td>0,0032</td><td>0,0151</td><td><code>j_ankle1_l</code> (Ankle Pitch)</td><td>0,0040</td><td>0,0193</td></tr>
+    <tr><td><code>j_ankle2_r</code> (Ankle Roll)</td><td>0,0058</td><td>0,0155</td><td><code>j_ankle2_l</code> (Ankle Roll)</td><td>0,0054</td><td>0,0155</td></tr>
+  </tbody>
+</table>
+
+<h2>6. Analyse Critique et Limites Observées</h2>
+<ul>
+  <li><strong>Commande en boucle ouverte :</strong> Le nœud <code>dynamic_walk</code> rejoue <code>dynamic_test.txt</code> à 100 Hz sans rétroaction IMU ou capteur de force sous les pieds. En simulation Gazebo, le suivi articulaire est excellent (RMSE = 0,0044 rad), mais sur le robot physique Darwin-OP, des irrégularités du sol ou le jeu mécanique des engrenages peuvent induire une dérive progressive.</li>
+  <li><strong>Hypothèse de hauteur CoM (<em>z<sub>c</sub></em> = 0,200 m) :</strong> La hauteur choisie dans le LIPM est proche de <em>z</em><sub>hip</sub> = 0,185 m, alors que le centre de masse réel du buste (<code>MP_BODY</code>) se situe environ 6 cm au-dessus des hanches (<em>z<sub>c</sub></em> ≈ 0,25 m). Ce choix conservateur fonctionne sans chute pour de petits pas (2,5 cm), mais réduit la marge dynamique si l'on augmente la vitesse.</li>
+  <li><strong>Amplitude conservatrice et décalage de roulis :</strong> La longueur de pas de 2,5 cm et la levée de pied de 15 mm garantissent l'absence de collision et de glissement sous Gazebo. L'offset fixe de <code>0,3 rad</code> sur <code>thigh1</code>/<code>ankle2</code> (hérité de <code>main.cpp</code>) maintient les pieds parallèles au sol mais écarte légèrement la posture nominale.</li>
+  <li><strong>Performance temps réel sous Gazebo :</strong> Avec un <em>Real-Time Factor</em> d'environ 25 %, l'activation simultanée des 25 contrôleurs peut dépasser le timeout par défaut de 5 s du <code>controller_manager</code> si la simulation reste en pause au lancement.</li>
+</ul>
+
+<h2>7. Guide d'Exécution Reproductible</h2>
+<div class="code-block"># 1. Générer les trajectoires (dynamic_test.txt) et les courbes
+python3 generate_walk_final.py
+
+# 2. Compiler l'espace de travail ROS 2 (si nécessaire)
+cd gei845_ws && colcon build --symlink-install && source install/setup.bash
+
+# 3. Lancer Gazebo (cliquer rapidement sur Play si la simulation démarre en pause)
+ros2 launch darwin_gazebo darwin_gazebo.launch.xml
+
+# 4. Terminal 2 : Enregistrer les états articulaires (/joint_states -> robot_state.txt)
+cd gei845_ws && source install/setup.bash && ros2 run darwin_control jointSubscriber
+
+# 5. Terminal 3 : Exécuter la marche dynamique (depuis gei845_ws/)
+cd gei845_ws && source install/setup.bash && ros2 run darwin_control dynamic_walk
+
+# 6. Tracer la comparaison alignée consignes vs mesures
+python3 compare_trajectories.py</div>
+
+</body>
+</html>

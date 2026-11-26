@@ -1,0 +1,16 @@
+# Archives & dossiers dupliqués volumineux
+OneDrive_1_14-11-2026/
+OneDrive_1_14-11-2026.zip
+
+# Artefacts de compilation ROS 2 (colcon)
+gei845_ws/build/
+gei845_ws/install/
+gei845_ws/log/
+
+# Fichiers temporaires Python / R / OS
+__pycache__/
+*.py[cod]
+*$py.class
+.Rhistory
+.DS_Store
+Thumbs.db
