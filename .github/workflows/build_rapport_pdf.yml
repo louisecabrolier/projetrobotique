@@ -1,0 +1,41 @@
+name: Build Rapport PDF
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - "v3/rapport_1.html"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build-pdf:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Ensure Chrome/Chromium is available
+        run: |
+          if ! command -v google-chrome >/dev/null 2>&1 && ! command -v chromium >/dev/null 2>&1; then
+            sudo apt-get update
+            sudo apt-get install -y chromium-browser
+          fi
+
+      - name: Generate v3/rapport_final.pdf
+        run: python3 v3/watch_rapport.py --once
+
+      - name: Commit and push updated PDF
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          if [ -n "$(git status --porcelain v3/rapport_final.pdf)" ]; then
+            git add v3/rapport_final.pdf
+            git commit -m "Actualisation automatique de v3/rapport_final.pdf [skip ci]"
+            git push
+          else
+            echo "Aucun changement dans v3/rapport_final.pdf."
+          fi

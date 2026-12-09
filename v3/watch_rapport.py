@@ -1,5 +1,6 @@
 """Surveille rapport_1.html (ou rapport.html) et actualise rapport_final.pdf à chaque sauvegarde."""
 
+import os
 import shutil
 import subprocess
 import sys
@@ -47,6 +48,8 @@ def build_pdf(html_path: Path, pdf_path: Path, browser: str) -> None:
             f"--print-to-pdf={pdf_path}",
             html_path.as_uri(),
         ]
+        if os.environ.get("CI"):
+            cmd.insert(2, "--no-sandbox")
         subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
