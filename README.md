@@ -22,6 +22,7 @@ Le pipeline repose sur l'approche de **Kajita et al.** (*Introduction to Humanoi
 ├── courbes_marche_darwin.png               # Courbes ZMP/CoM, pieds et angles articulaires
 ├── comparaison_consigne_mesure.png         # Superposition alignée consigne vs mesure (RMSE = 0,0044 rad)
 ├── marche_darwin_simulation.mp4            # Vidéo de la marche simulée sous Gazebo
+├── media/                                  # Vidéos (.mov via Git LFS) et audio (.m4a)
 ├── Rapport_Mini_Projet_GEI845_DarwinOP.pdf # Rapport complet du mini-projet
 ├── docs/                                   # Source HTML et figures haute résolution du rapport
 └── gei845_ws/src/                          # Espace de travail ROS 2 Jazzy
