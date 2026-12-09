@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<title>GEI 845 — Mini-Projet Darwin-OP (Rapport 1)</title>
+<style>
+  @page {
+    size: letter;
+    margin: 24mm 23mm 24mm 23mm;
+    @bottom-center {
+      content: counter(page);
+      font-family: "Times New Roman", "Liberation Serif", Georgia, serif;
+      font-size: 10pt;
+      color: #000000;
+    }
+  }
+  @page :first {
+    @bottom-center { content: normal; }
+  }
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    font-family: "Times New Roman", "Liberation Serif", Georgia, serif;
+    color: #000000;
+    font-size: 10.5pt;
+    line-height: 1.40;
+    margin: 0;
+    padding: 0;
+    text-align: justify;
+  }
+
+  /* Page 1 : Page de garde identique au modèle LaTeX */
+  .cover-page {
+    page-break-after: always;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    min-height: 225mm;
+    text-align: center;
+  }
+  .cover-top {
+    margin-top: 10mm;
+    font-size: 11.5pt;
+    line-height: 1.7;
+  }
+  .cover-mid {
+    margin: 18mm 0;
+  }
+  .cover-rule {
+    border: none;
+    border-top: 1px solid #000000;
+    margin: 16px 0;
+  }
+  .cover-code {
+    font-size: 20pt;
+    font-weight: bold;
+    margin: 8px 0 4px 0;
+  }
+  .cover-course {
+    font-size: 13pt;
+    margin: 0 0 10px 0;
+  }
+  .cover-sub {
+    font-size: 12pt;
+    font-weight: bold;
+    margin: 24px 0 24px 0;
+  }
+  .cover-authors-title {
+    font-size: 10.5pt;
+    margin-bottom: 10px;
+  }
+  .cover-authors {
+    margin: 0 auto;
+    border-collapse: collapse;
+    font-size: 10pt;
+  }
+  .cover-authors td {
+    padding: 2px 10px;
+    border: none;
+    text-align: left;
+    white-space: nowrap;
+  }
+  .cover-bottom {
+    margin-bottom: 8mm;
+    font-size: 10.5pt;
+  }
+
+  /* Page 2 : Table des matières */
+  .toc-page {
+    page-break-after: always;
+  }
+  .toc-title {
+    text-align: center;
+    font-size: 12.5pt;
+    font-weight: bold;
+    margin: 6mm 0 14mm 0;
+  }
+  .toc-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 10.5pt;
+  }
+  .toc-table td {
+    padding: 5px 0;
+    border: none;
+    vertical-align: top;
+  }
+  .toc-num {
+    width: 24px;
+    font-weight: bold;
+  }
+  .toc-label {
+    font-weight: bold;
+  }
+  .toc-p {
+    text-align: right;
+    width: 30px;
+  }
+  .toc-sub td {
+    padding: 3px 0;
+    font-weight: normal;
+  }
+  .toc-sub .toc-label {
+    font-weight: normal;
+    padding-left: 16px;
+  }
+
+  /* Corps du document */
+  h2 {
+    font-size: 12.5pt;
+    font-weight: bold;
+    color: #000000;
+    margin: 16px 0 7px 0;
+    page-break-after: avoid;
+    text-align: left;
+  }
+  h3 {
+    font-size: 10.5pt;
+    font-weight: bold;
+    color: #000000;
+    margin: 11px 0 5px 0;
+    page-break-after: avoid;
+    text-align: left;
+  }
+  p {
+    margin: 0 0 7px 0;
+  }
+  ul, ol {
+    margin: 4px 0 8px 0;
+    padding-left: 20px;
+  }
+  li {
+    margin-bottom: 4px;
+  }
+
+  .eq-center {
+    text-align: center;
+    margin: 7px 0 9px 0;
+    font-size: 10.5pt;
+    page-break-inside: avoid;
+  }
+  .box-eq {
+    display: inline-block;
+    border: 1px solid #000000;
+    padding: 4px 12px;
+    margin: 3px 0;
+  }
+
+  table.latex-tbl {
+    margin: 8px auto 11px auto;
+    border-collapse: collapse;
+    font-size: 9.2pt;
+    page-break-inside: avoid;
+  }
+  table.latex-tbl th,
+  table.latex-tbl td {
+    border: 1px solid #000000;
+    padding: 4px 7px;
+    text-align: left;
+  }
+  table.latex-tbl th {
+    font-weight: bold;
+    text-align: center;
+  }
+  table.latex-tbl td.num {
+    text-align: center;
+  }
+
+  pre.cmd {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 8.5pt;
+    border: 1px solid #000000;
+    padding: 7px 10px;
+    margin: 6px 0 10px 0;
+    white-space: pre-wrap;
+    line-height: 1.35;
+    page-break-inside: avoid;
+    text-align: left;
+  }
+  code {
+    font-family: "Consolas", "Courier New", monospace;
+    font-size: 8.8pt;
+  }
+  .figure {
+    text-align: center;
+    margin: 8px 0 10px 0;
+    page-break-inside: avoid;
+  }
+  .figure img {
+    max-width: 96%;
+    height: auto;
+  }
+  .caption {
+    font-size: 8.8pt;
+    margin-top: 4px;
+    text-align: center;
+  }
+  .page-break {
+    page-break-before: always;
+  }
+</style>
+</head>
+<body>
+
+<!-- PAGE 1 : PAGE DE GARDE -->
+<div class="cover-page">
+  <div class="cover-top">
+    Université de Sherbrooke<br>
+    Département de génie électrique et de génie informatique
+  </div>
+
+  <div class="cover-mid">
+    <hr class="cover-rule">
+    <div class="cover-code">GEI 845</div>
+    <div class="cover-course">Robotique humanoïde</div>
+    <hr class="cover-rule">
+
+    <div class="cover-sub">Mini-Projet — Marche dynamique du robot Darwin-OP<br><span style="font-size:10.5pt;font-weight:normal;">Rapport 1 : Conception Python, validation Gazebo (v3) et analyse de l'essai sur le robot réel</span></div>
+
+    <div class="cover-authors-title">Travail présenté par</div>
+    <table class="cover-authors">
+      <tr>
+        <td>CABROLIER Louise</td>
+        <td>26 088 368</td>
+      </tr>
+      <tr>
+        <td>MARTINEAU Sasha</td>
+        <td>26 126 594</td>
+      </tr>
+      <tr>
+        <td>AMADOU Mariama</td>
+        <td>25 018 695</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="cover-bottom">
+    Automne 2026
+  </div>
+</div>
+
+<!-- PAGE 2 : TABLE DES MATIÈRES -->
+<div class="toc-page">
+  <div class="toc-title">Table des matières</div>
+  <table class="toc-table">
+    <tr><td class="toc-num">1</td><td class="toc-label">Introduction</td><td class="toc-p">3</td></tr>
+    <tr><td class="toc-num">2</td><td class="toc-label">Modélisation géométrique du Darwin-OP et corrections Python</td><td class="toc-p">3</td></tr>
+    <tr><td class="toc-num">3</td><td class="toc-label">Planification du ZMP et contrôle prédictif (LIPM)</td><td class="toc-p">4</td></tr>
+    <tr class="toc-sub"><td></td><td class="toc-label">3.1 &nbsp; Empreintes au sol et référence du ZMP</td><td class="toc-p">4</td></tr>
+    <tr class="toc-sub"><td></td><td class="toc-label">3.2 &nbsp; Pendule inversé linéaire et Preview Control</td><td class="toc-p">4</td></tr>
+    <tr><td class="toc-num">4</td><td class="toc-label">Trajectoires des pieds et cinématique inverse 6-DDL</td><td class="toc-p">4</td></tr>
+    <tr><td class="toc-num">5</td><td class="toc-label">Validation sous ROS 2 / Gazebo (v3)</td><td class="toc-p">6</td></tr>
+    <tr><td class="toc-num">6</td><td class="toc-label">Essai sur le robot réel Darwin-OP et analyse des mesures</td><td class="toc-p">6</td></tr>
+    <tr class="toc-sub"><td></td><td class="toc-label">6.1 &nbsp; Observations qualitatives lors du test en laboratoire</td><td class="toc-p">6</td></tr>
+    <tr class="toc-sub"><td></td><td class="toc-label">6.2 &nbsp; Analyse quantitative de <code>robot_state 5.txt</code></td><td class="toc-p">6</td></tr>
+    <tr><td class="toc-num">7</td><td class="toc-label">Analyse critique : explications des écarts simulation / réel</td><td class="toc-p">8</td></tr>
+    <tr><td class="toc-num">8</td><td class="toc-label">Pistes d'amélioration et conclusion</td><td class="toc-p">9</td></tr>
+  </table>
+</div>
+
+<!-- CORPS DU RAPPORT -->
+<h2>1 &nbsp; Introduction</h2>
+<p>
+  L'objectif du mini-projet GEI 845 est de concevoir un générateur de trajectoires permettant de faire marcher le robot humanoïde ROBOTIS DARwIn-OP en ligne droite de façon dynamiquement stable, puis de valider ce mouvement dans le simulateur Gazebo sous ROS 2 Jazzy et sur le robot physique du laboratoire. Contrairement à une marche quasi statique, la marche dynamique maintient le point de moment nul (ZMP, <em>Zero Moment Point</em>) à l'intérieur du polygone de sustentation en exploitant la dynamique du centre de masse (CoM).
+</p>
+<p>
+  La démarche retenue suit le formalisme de Kajita et al. (<em>Introduction to Humanoid Robotics</em>) et s'articule autour de deux blocs :
+</p>
+<ul>
+  <li>un calcul hors-ligne sous Python (<code>generate_walk_final.py</code>, version 3 archivée dans <code>robotdarwin3</code>) générant la référence ZMP, la trajectoire du CoM par contrôle prédictif, les trajectoires des pieds et les 12 consignes articulaires dans <code>dynamic_test.txt</code> ;</li>
+  <li>une boucle d'exécution sous ROS 2 Jazzy où le nœud <code>dynamic_walk</code> envoie les consignes à 100 Hz et le nœud C++ <code>jointSubscriber</code> enregistre les positions mesurées sur <code>/joint_states</code> dans <code>robot_state.txt</code> (en simulation) puis <code>robot_state 5.txt</code> (sur le robot réel).</li>
+</ul>
+
+<h2>2 &nbsp; Modélisation géométrique du Darwin-OP et corrections Python</h2>
+<p>
+  Les longueurs exactes des segments et les orientations des axes articulaires ont été extraites du fichier <code>gei845_ws/src/darwin_description/urdf/darwin.urdf</code>. Chaque jambe possède 6 degrés de liberté : lacet de hanche (<code>j_pelvis</code>), roulis de hanche (<code>j_thigh1</code>), tangage de hanche (<code>j_thigh2</code>), tangage de genou (<code>j_tibia</code>), tangage de cheville (<code>j_ankle1</code>) et roulis de cheville (<code>j_ankle2</code>).
+</p>
+<p>
+  Par rapport au premier prototype Python, l'inspection de la cinématique directe sur <code>darwin.urdf</code> a conduit à quatre modifications essentielles pour obtenir une marche stable :
+</p>
+<ul>
+  <li><strong>Correction des signes de l'IK dans <code>darwin.urdf</code> :</strong> l'axe de tangage de cheville (<code>j_ankle1</code>) est retourné de 180° (<code>rpy="π 0 0"</code>), ce qui impose <i>q</i><sub>ankle1</sub> = <i>q</i><sub>thigh2</sub> + <i>q</i><sub>tibia</sub> pour garder la semelle parallèle au sol ; de plus, les axes de roulis (<code>j_thigh1 = [-1,0,0]</code> et <code>j_ankle2 = [+1,0,0]</code>) ont le <em>même sens</em> sur les deux jambes (<i>q</i><sub>ankle2</sub> = +<i>q</i><sub>thigh1</sub>).</li>
+  <li><strong>Suppression de l'offset statique de +0,3 rad :</strong> cet angle issu de <code>main.cpp</code> (<code>static_walk</code>) correspondait à un déhanchement latéral et provoquait une chute immédiate en marche dynamique.</li>
+  <li><strong>Centrage du ZMP sous la semelle réelle :</strong> l'analyse des maillages <code>ankle2_*_coll.stl</code> montre que chaque semelle s'étend de <i>y</i> = ±0,0145 m à ±0,0805 m (centre géométrique à ±0,0475 m, d'où une cible ZMP latérale à ±0,047 m).</li>
+  <li><strong>Compensation du CoM multicorps URDF :</strong> dans <code>darwin.urdf</code>, le torse <code>MP_BODY</code> présente un CoM décalé à <i>y</i> = −0,03865 m ; un solveur itératif sur la cinématique directe compense ce déport pour aligner le CoM global sur la trajectoire LIPM (erreur &lt; 1,3×10<sup>−4</sup> m).</li>
+</ul>
+
+<table class="latex-tbl" style="width:94%;">
+  <thead>
+    <tr>
+      <th>Paramètre</th>
+      <th>Symbole</th>
+      <th>Valeur (v3)</th>
+      <th>Origine / Rôle</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Longueur de la cuisse / tibia</td><td class="num"><i>L</i><sub>1</sub>, <i>L</i><sub>2</sub></td><td class="num">0,0930 m</td><td><code>darwin.urdf</code> (<code>MP_THIGH2</code> → <code>MP_TIBIA</code> → <code>MP_ANKLE1</code>)</td></tr>
+    <tr><td>Hauteur cheville-semelle</td><td class="num"><code>foot_height</code></td><td class="num">0,0335 m</td><td>Distance verticale de la cheville au sol</td></tr>
+    <tr><td>Demi-écartement des hanches</td><td class="num"><i>y</i><sub>hip</sub></td><td class="num">0,0370 m</td><td>Position latérale de <code>j_pelvis_l/r</code> (±0,037 m)</td></tr>
+    <tr><td>Hauteur du CoM (LIPM)</td><td class="num"><i>z<sub>c</sub></i></td><td class="num">0,2237 m</td><td>Hauteur effective du pendule inversé (<i>z</i><sub>body</sub> = 0,3217 m)</td></tr>
+    <tr><td>Longueur d'un pas</td><td class="num"><code>stride_x</code></td><td class="num">0,0350 m</td><td>Avancement par pas sur 6 pas (total +17,5 cm planifiés)</td></tr>
+    <tr><td>Hauteur max de levée du pied</td><td class="num"><i>Z</i><sub>pied</sub></td><td class="num">0,0160 m</td><td>Contrainte du sujet : <i>Z</i><sub>pied</sub> ≤ 0,03 m</td></tr>
+    <tr><td>Simple / double support</td><td class="num"><i>T</i><sub>ss</sub> / <i>T</i><sub>ds</sub></td><td class="num">0,50 s / 0,35 s</td><td>Période Δ<i>t</i> = 0,01 s (100 Hz), 767 lignes</td></tr>
+  </tbody>
+</table>
+
+<h2>3 &nbsp; Planification du ZMP et contrôle prédictif (LIPM)</h2>
+
+<h3>3.1 &nbsp; Empreintes au sol et référence du ZMP</h3>
+<p>
+  La marche planifiée comporte 6 pas en ligne droite, précédés d'une phase immobile initiale (<i>T</i><sub>init</sub> = 1,2 s) et suivis d'une phase d'arrêt (<i>T</i><sub>end</sub> = 2,2 s). En simple support (<i>T</i><sub>ss</sub> = 0,50 s), la consigne ZMP <b>p</b><sub>ref</sub>(<i>t</i>) reste fixe au centre de la semelle d'appui (<i>y</i> = ±0,047 m) ; en double support (<i>T</i><sub>ds</sub> = 0,35 s), elle transite par interpolation cubique vers l'empreinte suivante.
+</p>
+
+<h3>3.2 &nbsp; Pendule inversé linéaire et Preview Control</h3>
+<p>
+  Sous l'hypothèse d'une hauteur constante <i>z<sub>c</sub></i> du CoM, le modèle du pendule inversé linéaire (LIPM) découple la dynamique sur <i>x</i> et <i>y</i> :
+</p>
+<div class="eq-center">
+  <span class="box-eq"><i>p<sub>x</sub></i> = <i>x</i> − (<i>z<sub>c</sub></i> / <i>g</i>) · <i>ẍ</i> &nbsp;&nbsp; et &nbsp;&nbsp; <i>p<sub>y</sub></i> = <i>y</i> − (<i>z<sub>c</sub></i> / <i>g</i>) · <i>ÿ</i></span>
+</div>
+<p>
+  On discrétise l'état <b>x</b><sub><i>k</i></sub> = [<i>x<sub>k</sub></i>, <i>ẋ<sub>k</sub></i>, <i>ẍ<sub>k</sub></i>]<sup>T</sup> au pas Δ<i>t</i> = 0,01 s avec le jerk <i>u<sub>k</sub></i> = d<sup>3</sup><i>x<sub>k</sub></i>/d<i>t</i><sup>3</sup> comme commande, augmenté de l'intégrateur de l'erreur ZMP <i>e<sub>k</sub></i> = <i>p<sub>k</sub></i> − <i>p</i><sub>ref,<i>k</i></sub>. La résolution de l'équation algébrique de Riccati discrète (<code>scipy.linalg.solve_discrete_are</code>) avec <i>Q<sub>e</sub></i> = 1,0 et <i>R</i> = 10<sup>−6</sup> sur un horizon <i>N<sub>L</sub></i> = 160 échantillons (1,6 s) donne :
+</p>
+<div class="eq-center">
+  <i>u<sub>k</sub></i> = −<i>K<sub>s</sub></i> ∑<sub><i>i</i>=0..<i>k</i></sub> <i>e<sub>i</sub></i> − <b>K</b><sub><i>x</i></sub> <b>x</b><sub><i>k</i></sub> − ∑<sub><i>j</i>=1..<i>N<sub>L</sub></i></sub> <i>G<sub>d</sub></i>(<i>j</i>) · <i>p</i><sub>ref,<i>k</i>+<i>j</i></sub>
+</div>
+
+<h2>4 &nbsp; Trajectoires des pieds et cinématique inverse 6-DDL</h2>
+<p>
+  Pendant chaque phase de simple support de durée <i>T</i><sub>ss</sub> = 0,50 s, on définit le temps normalisé <i>τ</i> ∈ [0, 1]. Les coordonnées horizontales (<i>x</i>, <i>y</i>) du pied oscillant suivent un polynôme cubique et l'altitude <i>z</i> un polynôme de degré 4 culminant à <i>Z</i><sub>pied</sub> = 0,016 m :
+</p>
+<div class="eq-center">
+  <span class="box-eq"><i>s</i><sub>3</sub>(<i>τ</i>) = 3<i>τ</i><sup>2</sup> − 2<i>τ</i><sup>3</sup> , &nbsp;&nbsp;&nbsp;&nbsp; <i>s</i><sub>4</sub>(<i>τ</i>) = 16 · <i>Z</i><sub>pied</sub> · <i>τ</i><sup>2</sup>(1 − <i>τ</i>)<sup>2</sup></span>
+</div>
+<p>
+  La cinématique inverse analytique résout exactement les 6 angles de chaque jambe avec une précision vérifiée contre la FK de <code>darwin.urdf</code> inférieure à 5,6×10<sup>−7</sup> m en position et 2,4×10<sup>−6</sup> rad en orientation. La Figure 1 présente les trajectoires planifiées obtenues (7,65 s de marche utile).
+</p>
+
+<div class="figure">
+  <img src="courbes_marche_darwin.png" alt="Courbes de marche v3" style="max-width:86%;">
+  <div class="caption">Figure 1 : Trajectoires planifiées v3 — ZMP/CoM (haut), coordonnées des pieds (milieu) et angles articulaires de la jambe droite (bas).</div>
+</div>
+
+<div class="page-break"></div>
+
+<h2>5 &nbsp; Validation sous ROS 2 / Gazebo (v3)</h2>
+<p>
+  Le fichier <code>dynamic_test.txt</code> a été testé sous Gazebo Harmonic avec les fichiers originaux non modifiés du cours (<code>darwin.urdf</code>, <code>darwin_control.yaml</code>, <code>dynamic_main.cpp</code>), tandis que le nœud C++ <code>jointSubscriber</code> enregistrait <code>/joint_states</code> dans <code>robot_state.txt</code>.
+</p>
+<table class="latex-tbl" style="width:94%;">
+  <thead>
+    <tr>
+      <th>Phase de simulation</th>
+      <th>Comportement observé sous Gazebo</th>
+      <th>Métriques 6-DDL mesurées</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td>Posture de base (0–6 s)</td><td>Flexion douce des genoux, semelles parfaitement à plat</td><td class="num"><i>z</i> = 0,3217 m · R/P/Y = 0,0° / 0,0° / 0,0°</td></tr>
+    <tr><td>Marche dynamique (6 pas)</td><td>Avancée rectiligne fluide sans chute ni glissement</td><td class="num"><i>x</i> = +14,8 cm · |Pitch| ≤ 0,4° · |Roll| ≤ 3,3°</td></tr>
+    <tr><td>Arrêt final et suivi moteurs</td><td>Double appui stable, suivi précis par les 12 contrôleurs</td><td class="num">Yaw final = +0,0° · RMSE = 0,0203 rad (1,17°)</td></tr>
+  </tbody>
+</table>
+
+<h2>6 &nbsp; Essai sur le robot réel Darwin-OP et analyse des mesures</h2>
+
+<h3>6.1 &nbsp; Observations qualitatives lors du test en laboratoire</h3>
+<p>
+  Lors de l'exécution de <code>dynamic_test.txt</code> sur le Darwin-OP physique du laboratoire, nous avons observé la séquence suivante : (1) le robot quitte proprement sa position assise initiale, se redresse et adopte la posture de base fléchie ; (2) il amorce le transfert latéral et réalise <strong>un à deux premiers pas effectifs</strong> ; (3) à partir du deuxième pas, le robot commence à <strong>pivoter en lacet vers la gauche</strong> puis à <strong>basculer</strong>, nécessitant un léger soutien manuel du chargé de laboratoire pour terminer la séquence. L'encadrant a confirmé que la cinématique de marche fonctionne et que l'objectif du mini-projet est atteint, tout en invitant à analyser les écarts entre simulation et réalité.
+</p>
+
+<h3>6.2 &nbsp; Analyse quantitative de <code>robot_state 5.txt</code></h3>
+<p>
+  L'exploitation des retours moteurs réels (<code>robot_state 5.txt</code>, 466 échantillons) — après correction du format d'horodatage <code>sec.nsec</code> sans zéros initiaux — met en évidence trois phénomènes clés (Figures 2 et 3) :
+</p>
+<ul>
+  <li><strong>Dilatation temporelle matérielle (+9,4 %) :</strong> la marche de 7,65 s (765 pas à 100 Hz) s'est déroulée sur <strong>8,37 s</strong> (facteur <i>α</i> = 1,094, soit 91,4 Hz effectifs) en raison de la charge du bus Dynamixel. Étirer le temps réduit les accélérations horizontales réelles de 1/<i>α</i><sup>2</sup> = 0,836 (<strong>−16,4 %</strong>), décalant le ZMP réel.</li>
+  <li><strong>Suivi articulaire et pics d'erreur PD :</strong> après recalage temporel (<i>α</i> = 1,094), le <strong>RMSE global réel vaut 0,0284 rad (1,63°)</strong> contre 0,0203 rad (1,17°) en simulation, avec des pics dynamiques atteignant <strong>6,80°</strong> sur <code>j_tibia_r</code>, <strong>6,53°</strong> sur <code>j_tibia_l</code> et <strong>6,18°</strong> sur <code>j_ankle2_l</code> (Tableau 2).</li>
+  <li><strong>Erreur statique PD sous gravité :</strong> même immobile en posture debout finale (<i>t</i> &gt; 26 s), les genoux conservent un affaissement permanent de <strong>+1,62°</strong> (droit) et <strong>−1,56°</strong> (gauche), révélant l'absence de terme intégral dans les contrôleurs moteurs.</li>
+</ul>
+
+<div class="figure">
+  <img src="figures_rapport1/comparaison_3way_v3.png" alt="Comparaison 3 voies v3" style="max-width:98%;">
+  <div class="caption">Figure 2 : Superposition des 12 articulations — Consigne (<code>dynamic_test.txt</code>), Gazebo et robot réel (<code>robot_state 5.txt</code>).</div>
+</div>
+
+<div class="page-break"></div>
+
+<div class="figure">
+  <img src="figures_rapport1/diagnostics_reel_v3.png" alt="Diagnostics robot réel v3" style="max-width:95%;">
+  <div class="caption">Figure 3 : Diagnostics expérimentaux — (a) erreur PD en roulis, (b) erreur statique sous gravité, (c) chronologie de l'essai, (d) fréquence télémétrique Dynamixel.</div>
+</div>
+
+<table class="latex-tbl" style="width:94%;">
+  <thead>
+    <tr>
+      <th>Articulation</th>
+      <th>RMSE Gazebo (rad)</th>
+      <th>RMSE Réel (rad)</th>
+      <th>Erreur max Réel (°)</th>
+      <th>Erreur statique PD (°)</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr><td><code>j_pelvis_r</code> / <code>j_pelvis_l</code></td><td class="num">0,0000 / 0,0000</td><td class="num">0,0049 / 0,0058</td><td class="num">0,53° / 0,97°</td><td class="num">+0,09° / +0,13°</td></tr>
+    <tr><td><code>j_thigh1_r</code> / <code>j_thigh1_l</code></td><td class="num">0,0230 / 0,0239</td><td class="num">0,0261 / 0,0288</td><td class="num">3,33° / 3,68°</td><td class="num">−0,02° / +0,13°</td></tr>
+    <tr><td><code>j_thigh2_r</code> / <code>j_thigh2_l</code></td><td class="num">0,0175 / 0,0195</td><td class="num">0,0183 / 0,0185</td><td class="num">2,42° / 2,83°</td><td class="num">+0,51° / −0,85°</td></tr>
+    <tr><td><code>j_tibia_r</code> / <code>j_tibia_l</code></td><td class="num">0,0246 / 0,0303</td><td class="num">0,0488 / 0,0445</td><td class="num">6,80° / 6,53°</td><td class="num">+1,62° / −1,56°</td></tr>
+    <tr><td><code>j_ankle1_r</code> / <code>j_ankle1_l</code></td><td class="num">0,0149 / 0,0186</td><td class="num">0,0174 / 0,0228</td><td class="num">1,89° / 2,71°</td><td class="num">−0,90° / +0,47°</td></tr>
+    <tr><td><code>j_ankle2_r</code> / <code>j_ankle2_l</code></td><td class="num">0,0230 / 0,0236</td><td class="num">0,0274 / 0,0384</td><td class="num">4,65° / 6,18°</td><td class="num">+0,48° / +0,27°</td></tr>
+    <tr><td><strong>Global (12 DDL)</strong></td><td class="num"><strong>0,0203 (1,17°)</strong></td><td class="num"><strong>0,0284 (1,63°)</strong></td><td class="num"><strong>6,80° (max)</strong></td><td class="num"><strong>1,62° (max)</strong></td></tr>
+  </tbody>
+</table>
+
+<h2>7 &nbsp; Analyse critique : explications des écarts simulation / réel</h2>
+<p>
+  En croisant nos mesures avec les échanges techniques avec le chargé de laboratoire, cinq causes physiques et logicielles expliquent la dérive vers la gauche et le basculement :
+</p>
+<ol>
+  <li><strong>Glissement pied-sol et violation de l'hypothèse ZMP (Kajita §3.5.3) :</strong> les semelles du robot et la surface de la table sont très lisses. Or le contrôle ZMP suppose un pied parfaitement plat et fixe au sol ; dès que l'effort tangentiel dépasse le faible frottement sec (<i>F<sub>t</sub></i> &gt; <i>μ F<sub>n</sub></i>), le pied glisse, pivote en lacet et déplace le ZMP réel hors du polygone de sustentation.</li>
+  <li><strong>Contrôleur interne PD des moteurs MX-28 (sans intégrateur) et gains anciens :</strong> les servomoteurs utilisent un régulateur proportionnel-dérivé pur dont les gains n'ont pas été réajustés depuis des années. L'absence de terme intégral explique l'affaissement statique (~1,6°) et le traînage en roulis aux chevilles (4,6°–6,2°), inclinant la semelle en simple appui.</li>
+  <li><strong>Âge et jeu mécanique (<em>backlash</em>) :</strong> ce robot de laboratoire en service depuis avant 2018 présente un jeu mécanique mesurable dans les réducteurs (oscillation de ±1° sur <code>j_pelvis_l/r</code> à consigne nulle) qui amplifie la rotation parasite à chaque impact.</li>
+  <li><strong>Vitesse d'exécution et sollicitation du bus :</strong> avec <i>T</i><sub>ss</sub> = 0,50 s, <i>T</i><sub>ds</sub> = 0,35 s et <i>v</i><sub>max</sub> = 2,83 rad/s (accélération max 86,2 rad/s²), la trajectoire v3 génère des efforts inertiels élevés sur sol glissant tout en saturant la lecture télémétrique Dynamixel (~4,5 Hz en marche vs 50 Hz au repos, Fig. 3d).</li>
+  <li><strong>Écart URDF vs robot réel (cause directe du biais à gauche) :</strong> pour compenser le CoM décalé de <code>MP_BODY</code> dans <code>darwin.urdf</code> (<i>y</i> = −3,86 cm), la v3 imposait un déport de +0,079 rad (~4,5°) vers la gauche dès la posture de base. Sur le vrai Darwin-OP symétrique, ce déport déplace le CoM réel de +1 cm à gauche et provoque le pivotement systématique de ce côté.</li>
+</ol>
+
+<h2>8 &nbsp; Pistes d'amélioration et conclusion</h2>
+<p>
+  La chaîne complète (modélisation URDF, Preview Control LIPM, interpolation polynomiale, IK 6-DDL, ROS 2 / Gazebo et test réel) a été validée avec succès. En simulation, le robot parcourt 14,8 cm en ligne droite avec 0,0° de dérive (RMSE = 0,0203 rad), et le robot réel parvient à exécuter les premiers pas malgré l'usure et le sol lisse.
+</p>
+<p>
+  Pour améliorer la stabilité sur le robot réel sans modifier le matériel ni les gains internes, quatre actions ont été retenues et implémentées dans le <strong>Rapport 2 (version 4)</strong> : (1) doubler le temps de double support et ralentir modérément le simple support, (2) réduire la longueur des pas et lisser les transitions ZMP par polynôme quintique C², (3) recentrer le ZMP latéral à basse vitesse (<i>y</i><sub>zmp</sub> = ±0,036 m), et (4) produire une trajectoire strictement symétrique exempte du biais URDF, idéalement testée sur un revêtement antidérapant.
+</p>
+
+</body>
+</html>
