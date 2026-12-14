@@ -524,7 +524,7 @@
       <td><strong>AMADOU Mariama</strong><br>Essai sur le robot réel, analyse des mesures et rédaction</td>
       <td> Essai sur le robot réel et analyse quantitative ; Analyse critique des écarts simulation / réel</td>
       <td>
-        <code>src/darwin_control/src/joint_subscriber.cpp</code> et <code>include/darwin_control/joint_subscriber.h</code> : nœud C++ d'enregistrement de <code>/joint_states</code> dans <code>robot_state.txt</code>.<br>
+        <code>src/joint_subscriber.cpp</code> et <code>darwin_control/joint_subscriber.h</code> : nœud C++ d'enregistrement de <code>/joint_states</code> dans <code>robot_state.txt</code>.<br>
         <code>analyze_real_v3.py</code> : traitement de <code>robot_state 5.txt</code>, correction du format <code>sec.nsec</code>, recalage temporel (<i>α</i> = 1,094), calcul des RMSE articulaires et génération des Figures 2 et 3.<br>
         <code>compare_trajectories.py</code> : comparaison consigne / Gazebo / robot réel (<code>comparaison_consigne_mesure.png</code>).<br>
         Mise en forme HTML / CSS du rapport (<code>v3/rapport_1.html</code>).
