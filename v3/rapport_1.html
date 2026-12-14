@@ -506,17 +506,17 @@
       <td><strong>CABROLIER Louise</strong><br>Modélisation géométrique et cinématique</td>
       <td> Modélisation géométrique et corrections Python ; Trajectoires des pieds et cinématique inverse 6-DDL</td>
       <td>
-        <code>generate_walk_final.py</code> — parties <em>parsing</em> URDF, classe <code>DarwinKinematics</code> (FK multicorps et CoM), cinématique inverse analytique 6-DDL, interpolation polynomiale des trajectoires de pied (<i>s</i><sub>3</sub>, <i>s</i><sub>4</sub>).<br>
-        <code>urdf/darwin.urdf</code> — analyse des axes articulaires, repères et masses, identification des corrections nécessaires (signes IK, offset +0,3 rad, demi-écartement des hanches).
+        <code>generate_walk_final.py</code> : parties <em>parsing</em> URDF, classe <code>DarwinKinematics</code> (FK multicorps et CoM), cinématique inverse analytique 6-DDL, interpolation polynomiale des trajectoires de pied (<i>s</i><sub>3</sub>, <i>s</i><sub>4</sub>).<br>
+        <code>urdf/darwin.urdf</code> : analyse des axes articulaires, repères et masses, identification des corrections nécessaires (signes IK, offset +0,3 rad, demi-écartement des hanches).
       </td>
     </tr>
     <tr>
       <td><strong>MARTINEAU Sasha</strong><br>Contrôle prédictif LIPM, intégration ROS 2 et simulation Gazebo</td>
       <td> Planification du ZMP et Preview Control (LIPM) ; Validation sous ROS 2 / Gazebo (v3)</td>
       <td>
-        <code>generate_walk_final.py</code> — parties planification des empreintes ZMP, résolution de l'équation algébrique de Riccati discrète (<code>scipy.linalg.solve_discrete_are</code>), Preview Control sur horizon <i>N<sub>L</sub></i> = 160, génération du fichier <code>dynamic_test.txt</code>.<br>
-        <code>src/dynamic_main.cpp</code> — adaptation du nœud de commande à 100 Hz pour lire <code>dynamic_test.txt</code>.<br>
-        <code>launch/darwin_control.launch.xml</code> et <code>config/darwin_control.yaml</code> — intégration ROS 2 Jazzy.<br>
+        <code>generate_walk_final.py</code> : parties planification des empreintes ZMP, résolution de l'équation algébrique de Riccati discrète (<code>scipy.linalg.solve_discrete_are</code>), Preview Control sur horizon <i>N<sub>L</sub></i> = 160, génération du fichier <code>dynamic_test.txt</code>.<br>
+        <code>src/dynamic_main.cpp</code> : adaptation du nœud de commande à 100 Hz pour lire <code>dynamic_test.txt</code>.<br>
+        <code>launch/darwin_control.launch.xml</code> et <code>config/darwin_control.yaml</code> : intégration ROS 2 Jazzy.<br>
         Scénarios de test sous Gazebo Harmonic et production de la Figure 1 (<code>courbes_marche_darwin.png</code>).
       </td>
     </tr>
@@ -524,9 +524,9 @@
       <td><strong>AMADOU Mariama</strong><br>Essai sur le robot réel, analyse des mesures et rédaction</td>
       <td> Essai sur le robot réel et analyse quantitative ; Analyse critique des écarts simulation / réel</td>
       <td>
-        <code>src/darwin_control/src/joint_subscriber.cpp</code> et <code>include/darwin_control/joint_subscriber.h</code> — nœud C++ d'enregistrement de <code>/joint_states</code> dans <code>robot_state.txt</code>.<br>
-        <code>analyze_real_v3.py</code> — traitement de <code>robot_state 5.txt</code>, correction du format <code>sec.nsec</code>, recalage temporel (<i>α</i> = 1,094), calcul des RMSE articulaires et génération des Figures 2 et 3.<br>
-        <code>compare_trajectories.py</code> — comparaison consigne / Gazebo / robot réel (<code>comparaison_consigne_mesure.png</code>).<br>
+        <code>src/darwin_control/src/joint_subscriber.cpp</code> et <code>include/darwin_control/joint_subscriber.h</code> : nœud C++ d'enregistrement de <code>/joint_states</code> dans <code>robot_state.txt</code>.<br>
+        <code>analyze_real_v3.py</code> : traitement de <code>robot_state 5.txt</code>, correction du format <code>sec.nsec</code>, recalage temporel (<i>α</i> = 1,094), calcul des RMSE articulaires et génération des Figures 2 et 3.<br>
+        <code>compare_trajectories.py</code> : comparaison consigne / Gazebo / robot réel (<code>comparaison_consigne_mesure.png</code>).<br>
         Mise en forme HTML / CSS du rapport (<code>v3/rapport_1.html</code>).
       </td>
     </tr>
