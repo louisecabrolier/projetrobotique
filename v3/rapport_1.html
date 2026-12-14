@@ -275,7 +275,11 @@
     <tr class="toc-sub"><td></td><td class="toc-label">6.1 &nbsp; Observations qualitatives lors du test en laboratoire</td><td class="toc-p">6</td></tr>
     <tr class="toc-sub"><td></td><td class="toc-label">6.2 &nbsp; Analyse quantitative de <code>robot_state 5.txt</code></td><td class="toc-p">6</td></tr>
     <tr><td class="toc-num">7</td><td class="toc-label">Analyse critique : explications des écarts simulation / réel</td><td class="toc-p">8</td></tr>
-    <tr><td class="toc-num">8</td><td class="toc-label">Pistes d'amélioration et conclusion</td><td class="toc-p">9</td></tr>
+    <tr><td class="toc-num">8</td><td class="toc-label">Nouvelles solutions contre la dérive, pistes d'amélioration et conclusion</td><td class="toc-p">9</td></tr>
+    <tr class="toc-sub"><td></td><td class="toc-label">8.1 &nbsp; Deux nouvelles solutions proposées pour corriger la dérive en lacet</td><td class="toc-p">9</td></tr>
+    <tr class="toc-sub"><td></td><td class="toc-label">8.2 &nbsp; Pistes d'amélioration complémentaires</td><td class="toc-p">9</td></tr>
+    <tr class="toc-sub"><td></td><td class="toc-label">8.3 &nbsp; Conclusion</td><td class="toc-p">10</td></tr>
+    <tr><td class="toc-num">9</td><td class="toc-label">Répartition des tâches dans le groupe</td><td class="toc-p">10</td></tr>
   </table>
 </div>
 
@@ -292,7 +296,7 @@
   <li>une boucle d'exécution sous ROS 2 Jazzy où le nœud <code>dynamic_walk</code> envoie les consignes à 100 Hz et le nœud C++ <code>jointSubscriber</code> enregistre les positions mesurées sur <code>/joint_states</code> dans <code>robot_state.txt</code> (en simulation) puis <code>robot_state 5.txt</code> (sur le robot réel).</li>
 </ul>
 <p>
-  L'intégralité du code source est disponible en dépôt git : <a href="https://github.com/louisecabrolier/projetrobotique">https://github.com/louisecabrolier/projetrobotique</a>. Les fichiers livrés avec ce rapport correspondent au contenu du dossier <code>v3/</code> du dépôt.
+  Le code source est disponible sur le dépôt git : <a href="https://github.com/louisecabrolier/projetrobotique">https://github.com/louisecabrolier/projetrobotique</a>.
 </p>
 <h2>2 &nbsp; Modélisation géométrique du Darwin-OP et corrections Python</h2>
 <p>
@@ -448,13 +452,83 @@
   <li><strong>Écart URDF vs robot réel (cause directe du biais à gauche) :</strong> pour compenser le CoM décalé de <code>MP_BODY</code> dans <code>darwin.urdf</code> (<i>y</i> = −3,86 cm), la v3 imposait un déport de +0,079 rad (~4,5°) vers la gauche dès la posture de base. Sur le vrai Darwin-OP symétrique, ce déport déplace le CoM réel de +1 cm à gauche et provoque le pivotement systématique de ce côté.</li>
 </ol>
 
-<h2>8 &nbsp; Pistes d'amélioration et conclusion</h2>
+<h2>8 &nbsp; Nouvelles solutions contre la dérive, pistes d'amélioration et conclusion</h2>
+
+<h3>8.1 &nbsp; Deux nouvelles solutions proposées pour corriger la dérive en lacet</h3>
 <p>
-  La chaîne complète (modélisation URDF, Preview Control LIPM, interpolation polynomiale, IK 6-DDL, ROS 2 / Gazebo et test réel) a été validée avec succès. En simulation, le robot parcourt 14,8 cm en ligne droite avec 0,0° de dérive (RMSE = 0,0203 rad), et le robot réel parvient à exécuter les premiers pas malgré l'usure et le sol lisse.
+  Les quatre pistes de la version initiale (allongement du double support, raccourcissement des pas, recentrage du ZMP latéral, symétrisation de la trajectoire) agissent toutes <em>hors-ligne</em> sur la trajectoire planifiée. Nous proposons ici deux corrections complémentaires, non présentes dans le livre de Kajita pour le cas du lacet, qui agissent respectivement en boucle fermée et au moment de l'initialisation du robot.
 </p>
+<ul>
+  <li><strong>Correction du cap en boucle fermée par le gyroscope de l'IMU.</strong> Le Darwin-OP embarque une centrale inertielle MPU dans le torse qui publie la vitesse angulaire <i>ω<sub>z</sub></i> sur le topic <code>/imu/data</code>. En intégrant <i>ω<sub>z</sub></i> à 100 Hz on obtient la dérive instantanée de cap <i>ψ</i>(<i>t</i>). Au début de chaque simple support, on applique une correction proportionnelle-intégrale sur l'articulation <code>j_pelvis</code> de la jambe d'appui :
+    <div class="eq-center">
+      <span class="box-eq">Δ<i>q</i><sub>pelvis</sub> = − <i>K<sub>p</sub></i> · <i>ψ</i>(<i>t</i>) − <i>K<sub>i</sub></i> · ∫<sub>0..<i>t</i></sub> <i>ψ</i>(<i>τ</i>) d<i>τ</i></span>
+    </div>
+    Les gains de départ (<i>K<sub>p</sub></i> = 0,4 rad/rad, <i>K<sub>i</sub></i> = 0,05 rad/(rad·s)) sont volontairement faibles pour ne pas déstabiliser le ZMP latéral. Kajita (§5) décrit ce principe sous le nom de <em>stabilizer</em> mais le limite aux corrections sur le CoM en tangage et roulis : étendre cette logique au lacet est rare dans la littérature et répond directement au symptôme observé (pivotement systématique vers la gauche après deux pas).</li>
+  <li><strong>Auto-étalonnage des offsets articulaires avant la marche.</strong> Avant l'exécution de <code>dynamic_test.txt</code>, on insère une phase de calibration statique de 3 s pendant laquelle le robot reste en posture de base. Le nœud <code>jointSubscriber</code> mesure les 12 positions réelles sur <code>/joint_states</code> et on calcule les biais par articulation Δ<i>q<sub>i</sub></i> = <i>q</i><sub>mesuré,<i>i</i></sub> − <i>q</i><sub>consigne,<i>i</i></sub>. Ces biais sont ensuite soustraits à toutes les consignes émises pendant la marche. Cette approche est distincte de la suppression de l'offset analytique de +0,3 rad corrigée en §2 (qui portait sur un offset du code <code>static_walk</code>) et du débat sur les gains PD (§7, point 2) : on ne touche ni à la trajectoire planifiée ni aux gains internes des MX-28, on compense uniquement le <em>zéro mécanique</em> dérivé des servomoteurs anciens. L'erreur statique de +1,62 ° au genou droit et −1,56 ° au genou gauche observée §6.2 constitue précisément la quantité que cette calibration éliminerait avant même le premier pas.</li>
+</ul>
+
+<h3>8.2 &nbsp; Pistes d'amélioration complémentaires</h3>
 <p>
-  Pour améliorer la stabilité sur le robot réel sans modifier le matériel ni les gains internes, quatre actions ont été retenues et sont possible à implémenter: (1) doubler le temps de double support et ralentir modérément le simple support, (2) réduire la longueur des pas et lisser les transitions ZMP par polynôme quintique C², (3) recentrer le ZMP latéral à basse vitesse (<i>y</i><sub>zmp</sub> = ±0,036 m), et (4) produire une trajectoire strictement symétrique exempte du biais URDF, idéalement testée sur un revêtement antidérapant.
+  Pour améliorer la stabilité sur le robot réel sans modifier le matériel ni les gains internes, les quatre actions initialement retenues sont : (1) doubler le temps de double support et ralentir modérément le simple support, (2) réduire la longueur des pas et lisser les transitions ZMP par polynôme quintique C², (3) recentrer le ZMP latéral à basse vitesse (<i>y</i><sub>zmp</sub> = ±0,036 m), et (4) produire une trajectoire strictement symétrique exempte du biais URDF, idéalement testée sur un revêtement antidérapant. À celles-ci s'ajoutent trois perspectives plus structurelles :
 </p>
+<ul>
+  <li><strong>Passage d'un LIPM simple masse à un LIPM avec roue d'inertie (<em>LIPM + flywheel</em>) :</strong> le modèle actuel néglige la contribution angulaire des bras et du torse. L'ajout d'un terme de moment cinétique autour du CoM permet de modéliser et de compenser les couples réactifs qui participent à la dérive observée.</li>
+  <li><strong>Contrôleur <em>capture point</em> en complément du Preview Control :</strong> le point de capture (<em>divergent component of motion</em>) fournit une cible de placement de pied correctrice qui absorbe les perturbations résiduelles au lieu de simplement suivre la référence ZMP planifiée.</li>
+  <li><strong>Fusion encodeurs + IMU par filtre de Kalman :</strong> en combinant les mesures articulaires et inertielles, on reconstruit une estimation plus fiable de la pose du CoM, ce qui conditionne la pertinence des deux solutions proposées en 8.1.</li>
+</ul>
+
+<h3>8.3 &nbsp; Conclusion</h3>
+<p>
+  La chaîne complète — modélisation URDF, Preview Control LIPM, interpolation polynomiale, IK 6-DDL, ROS 2 / Gazebo et test réel — a été validée avec succès. En simulation, le robot parcourt 14,8 cm en ligne droite avec 0,0 ° de dérive (RMSE = 0,0203 rad), et le robot réel parvient à exécuter les premiers pas malgré l'usure et le sol lisse. Les deux nouvelles corrections proposées en §8.1, couplées aux pistes d'amélioration ci-dessus, offrent un chemin clair pour supprimer la dérive résiduelle sans modification matérielle du Darwin-OP.
+</p>
+
+<h2>9 &nbsp; Répartition des tâches dans le groupe</h2>
+<p>
+  Le mini-projet a été découpé en trois lots cohérents, chacun regroupant une partie du rapport et un ensemble de fichiers du dépôt <code>projetrobotique/v3/</code>.
+</p>
+<table class="latex-tbl" style="width:98%;">
+  <thead>
+    <tr>
+      <th>Membre</th>
+      <th>Sections du rapport</th>
+      <th>Fichiers de code et livrables</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>CABROLIER Louise</strong><br>Modélisation géométrique et cinématique</td>
+      <td>§2 Modélisation géométrique et corrections Python ; §4 Trajectoires des pieds et cinématique inverse 6-DDL</td>
+      <td>
+        <code>v3/generate_walk_final.py</code> — parties <em>parsing</em> URDF, classe <code>DarwinKinematics</code> (FK multicorps et CoM), cinématique inverse analytique 6-DDL, interpolation polynomiale des trajectoires de pied (<i>s</i><sub>3</sub>, <i>s</i><sub>4</sub>).<br>
+        <code>v3/gei845_ws/src/darwin_description/urdf/darwin.urdf</code> — analyse des axes articulaires, repères et masses, identification des corrections nécessaires (signes IK, offset +0,3 rad, demi-écartement des hanches).
+      </td>
+    </tr>
+    <tr>
+      <td><strong>MARTINEAU Sasha</strong><br>Contrôle prédictif LIPM, intégration ROS 2 et simulation Gazebo</td>
+      <td>§3 Planification du ZMP et Preview Control (LIPM) ; §5 Validation sous ROS 2 / Gazebo (v3)</td>
+      <td>
+        <code>v3/generate_walk_final.py</code> — parties planification des empreintes ZMP, résolution de l'équation algébrique de Riccati discrète (<code>scipy.linalg.solve_discrete_are</code>), Preview Control sur horizon <i>N<sub>L</sub></i> = 160, génération du fichier <code>dynamic_test.txt</code>.<br>
+        <code>v3/gei845_ws/src/darwin_control/src/dynamic_main.cpp</code> — adaptation du nœud de commande à 100 Hz pour lire <code>dynamic_test.txt</code>.<br>
+        <code>v3/gei845_ws/src/darwin_control/launch/darwin_control.launch.xml</code> et <code>config/darwin_control.yaml</code> — intégration ROS 2 Jazzy.<br>
+        Scénarios de test sous Gazebo Harmonic et production de la Figure 1 (<code>courbes_marche_darwin.png</code>).
+      </td>
+    </tr>
+    <tr>
+      <td><strong>AMADOU Mariama</strong><br>Essai sur le robot réel, analyse des mesures et rédaction</td>
+      <td>§6 Essai sur le robot réel et analyse quantitative ; §7 Analyse critique des écarts simulation / réel</td>
+      <td>
+        <code>v3/gei845_ws/src/darwin_control/src/joint_subscriber.cpp</code> et <code>include/darwin_control/joint_subscriber.h</code> — nœud C++ d'enregistrement de <code>/joint_states</code> dans <code>robot_state.txt</code>.<br>
+        <code>v3/analyze_real_v3.py</code> — traitement de <code>robot_state 5.txt</code>, correction du format <code>sec.nsec</code>, recalage temporel (<i>α</i> = 1,094), calcul des RMSE articulaires et génération des Figures 2 et 3.<br>
+        <code>v3/compare_trajectories.py</code> — comparaison consigne / Gazebo / robot réel (<code>comparaison_consigne_mesure.png</code>).<br>
+        Mise en forme HTML / CSS du rapport (<code>v3/rapport_1.html</code>).
+      </td>
+    </tr>
+  </tbody>
+</table>
+<p>
+  Les sections 1 (introduction), 8 (nouvelles solutions, pistes d'amélioration et conclusion) et la présente section 9 ont été rédigées collectivement lors de deux réunions de synthèse, à partir des contributions individuelles de chaque membre.
+</p>
+  
 
 </body>
 </html>
