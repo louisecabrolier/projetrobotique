@@ -291,7 +291,9 @@
   <li>un calcul hors-ligne sous Python (<code>generate_walk_final.py</code>, version 3 archivée dans <code>robotdarwin3</code>) générant la référence ZMP, la trajectoire du CoM par contrôle prédictif, les trajectoires des pieds et les 12 consignes articulaires dans <code>dynamic_test.txt</code> ;</li>
   <li>une boucle d'exécution sous ROS 2 Jazzy où le nœud <code>dynamic_walk</code> envoie les consignes à 100 Hz et le nœud C++ <code>jointSubscriber</code> enregistre les positions mesurées sur <code>/joint_states</code> dans <code>robot_state.txt</code> (en simulation) puis <code>robot_state 5.txt</code> (sur le robot réel).</li>
 </ul>
-
+<p>
+  L'intégralité du code source est disponible en dépôt git : <a href="https://github.com/louisecabrolier/projetrobotique">https://github.com/louisecabrolier/projetrobotique</a>. Les fichiers livrés avec ce rapport correspondent au contenu du dossier <code>v3/</code> du dépôt.
+</p>
 <h2>2 &nbsp; Modélisation géométrique du Darwin-OP et corrections Python</h2>
 <p>
   Les longueurs exactes des segments et les orientations des axes articulaires ont été extraites du fichier <code>gei845_ws/src/darwin_description/urdf/darwin.urdf</code>. Chaque jambe possède 6 degrés de liberté : lacet de hanche (<code>j_pelvis</code>), roulis de hanche (<code>j_thigh1</code>), tangage de hanche (<code>j_thigh2</code>), tangage de genou (<code>j_tibia</code>), tangage de cheville (<code>j_ankle1</code>) et roulis de cheville (<code>j_ankle2</code>).
