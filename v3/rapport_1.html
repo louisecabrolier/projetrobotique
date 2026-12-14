@@ -463,13 +463,23 @@
     <div class="eq-center">
       <span class="box-eq">Δ<i>q</i><sub>pelvis</sub> = − <i>K<sub>p</sub></i> · <i>ψ</i>(<i>t</i>) − <i>K<sub>i</sub></i> · ∫<sub>0..<i>t</i></sub> <i>ψ</i>(<i>τ</i>) d<i>τ</i></span>
     </div>
-    Les gains de départ (<i>K<sub>p</sub></i> = 0,4 rad/rad, <i>K<sub>i</sub></i> = 0,05 rad/(rad·s)) sont volontairement faibles pour ne pas déstabiliser le ZMP latéral. Kajita (§5) décrit ce principe sous le nom de <em>stabilizer</em> mais le limite aux corrections sur le CoM en tangage et roulis : étendre cette logique au lacet est rare dans la littérature et répond directement au symptôme observé (pivotement systématique vers la gauche après deux pas).</li>
-  <li><strong>Auto-étalonnage des offsets articulaires avant la marche.</strong> Avant l'exécution de <code>dynamic_test.txt</code>, on insère une phase de calibration statique de 3 s pendant laquelle le robot reste en posture de base. Le nœud <code>jointSubscriber</code> mesure les 12 positions réelles sur <code>/joint_states</code> et on calcule les biais par articulation Δ<i>q<sub>i</sub></i> = <i>q</i><sub>mesuré,<i>i</i></sub> − <i>q</i><sub>consigne,<i>i</i></sub>. Ces biais sont ensuite soustraits à toutes les consignes émises pendant la marche. Cette approche est distincte de la suppression de l'offset analytique de +0,3 rad corrigée en §2 (qui portait sur un offset du code <code>static_walk</code>) et du débat sur les gains PD (§7, point 2) : on ne touche ni à la trajectoire planifiée ni aux gains internes des MX-28, on compense uniquement le <em>zéro mécanique</em> dérivé des servomoteurs anciens. L'erreur statique de +1,62 ° au genou droit et −1,56 ° au genou gauche observée §6.2 constitue précisément la quantité que cette calibration éliminerait avant même le premier pas.</li>
+    Les gains de départ (<i>K<sub>p</sub></i> = 0,4 rad/rad, <i>K<sub>i</sub></i> = 0,05 rad/(rad·s)) sont volontairement faibles pour ne pas déstabiliser le ZMP latéral. Kajita décrit ce principe sous le nom de <em>stabilizer</em> mais le limite aux corrections sur le CoM en tangage et roulis : étendre cette logique au lacet est rare dans la littérature et répond directement au symptôme observé (pivotement systématique vers la gauche après deux pas).</li>
+  <li><strong>Auto-étalonnage des offsets articulaires avant la marche.</strong> Avant l'exécution de <code>dynamic_test.txt</code>, on insère une phase de calibration statique de 3 s pendant laquelle le robot reste en posture de base. Le nœud <code>jointSubscriber</code> mesure les 12 positions réelles sur <code>/joint_states</code> et on calcule les biais par articulation Δ<i>q<sub>i</sub></i> = <i>q</i><sub>mesuré,<i>i</i></sub> − <i>q</i><sub>consigne,<i>i</i></sub>. Ces biais sont ensuite soustraits à toutes les consignes émises pendant la marche. Cette approche est distincte de la suppression de l'offset analytique de +0,3 rad corrigée dans le paragraphe 2 (qui portait sur un offset du code <code>static_walk</code>) et du débat sur les gains PD 7.2 : on ne touche ni à la trajectoire planifiée ni aux gains internes des MX-28, on compense uniquement le <em>zéro mécanique</em> dérivé des servomoteurs anciens. L'erreur statique de +1,62 ° au genou droit et −1,56 ° au genou gauche observée au 6.2 constitue précisément la quantité que cette calibration éliminerait avant même le premier pas.</li>
 </ul>
 
 <h3>8.2 &nbsp; Pistes d'amélioration complémentaires</h3>
 <p>
-  Pour améliorer la stabilité sur le robot réel sans modifier le matériel ni les gains internes, les quatre actions initialement retenues sont : (1) doubler le temps de double support et ralentir modérément le simple support, (2) réduire la longueur des pas et lisser les transitions ZMP par polynôme quintique C², (3) recentrer le ZMP latéral à basse vitesse (<i>y</i><sub>zmp</sub> = ±0,036 m), et (4) produire une trajectoire strictement symétrique exempte du biais URDF, idéalement testée sur un revêtement antidérapant. À celles-ci s'ajoutent trois perspectives plus structurelles :
+  Pour améliorer la stabilité sur le robot réel sans modifier le matériel ni les gains internes, les quatre actions initialement retenues sont : 
+  <br>
+  - doubler le temps de double support et ralentir modérément le simple support 
+  <br>
+  - réduire la longueur des pas et lisser les transitions ZMP par polynôme quintique C² 
+  <br>
+  - recentrer le ZMP latéral à basse vitesse (<i>y</i><sub>zmp</sub> = ±0,036 m)
+  <br>
+  - produire une trajectoire strictement symétrique exempte du biais URDF, idéalement testée sur un revêtement antidérapant*
+  <br>
+  À celles-ci s'ajoutent trois perspectives plus structurelles :
 </p>
 <ul>
   <li><strong>Passage d'un LIPM simple masse à un LIPM avec roue d'inertie (<em>LIPM + flywheel</em>) :</strong> le modèle actuel néglige la contribution angulaire des bras et du torse. L'ajout d'un terme de moment cinétique autour du CoM permet de modéliser et de compenser les couples réactifs qui participent à la dérive observée.</li>
