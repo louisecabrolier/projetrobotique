@@ -479,13 +479,16 @@
   <br>
   - produire une trajectoire strictement symétrique exempte du biais URDF, idéalement testée sur un revêtement antidérapant
   <br>
-  À celles-ci s'ajoutent trois perspectives plus structurelles :
 </p>
-<ul>
-  <li><strong>Passage d'un LIPM simple masse à un LIPM avec roue d'inertie (<em>LIPM + flywheel</em>) :</strong> le modèle actuel néglige la contribution angulaire des bras et du torse. L'ajout d'un terme de moment cinétique autour du CoM permet de modéliser et de compenser les couples réactifs qui participent à la dérive observée.</li>
-  <li><strong>Contrôleur <em>capture point</em> en complément du Preview Control :</strong> le point de capture (<em>divergent component of motion</em>) fournit une cible de placement de pied correctrice qui absorbe les perturbations résiduelles au lieu de simplement suivre la référence ZMP planifiée.</li>
-  <li><strong>Fusion encodeurs + IMU par filtre de Kalman :</strong> en combinant les mesures articulaires et inertielles, on reconstruit une estimation plus fiable de la pose du CoM, ce qui conditionne la pertinence des deux solutions proposées en 8.1.</li>
-</ul>
+  À celles-ci s'ajoutent trois perspectives plus structurelles :
+<p>
+  <br>
+   - passage d'un LIPM simple masse à un LIPM avec roue d'inertie (<em>LIPM + flywheel</em>) :</strong> le modèle actuel néglige la contribution angulaire des bras et du torse. L'ajout d'un terme de moment cinétique autour du CoM permet de modéliser et de compenser les couples réactifs qui participent à la dérive observée.</li>
+  <br>
+   - contrôleur <em>capture point</em> en complément du Preview Control :</strong> le point de capture (<em>divergent component of motion</em>) fournit une cible de placement de pied correctrice qui absorbe les perturbations résiduelles au lieu de simplement suivre la référence ZMP planifiée.</li>
+  <br>
+   - fusion encodeurs + IMU par filtre de Kalman :</strong> en combinant les mesures articulaires et inertielles, on reconstruit une estimation plus fiable de la pose du CoM, ce qui conditionne la pertinence des deux solutions proposées en 8.1.</li>
+</p>
 
 <h3>8.3 &nbsp; Conclusion</h3>
 <p>
