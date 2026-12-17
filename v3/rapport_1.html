@@ -471,23 +471,22 @@
 <p>
   Pour améliorer la stabilité sur le robot réel sans modifier le matériel ni les gains internes, les quatre actions initialement retenues sont : 
   <br>
-  - doubler le temps de double support et ralentir modérément le simple support 
+    - doubler le temps de double support et ralentir modérément le simple support 
   <br>
-  - réduire la longueur des pas et lisser les transitions ZMP par polynôme quintique C² 
+    - réduire la longueur des pas et lisser les transitions ZMP par polynôme quintique C² 
   <br>
-  - recentrer le ZMP latéral à basse vitesse (<i>y</i><sub>zmp</sub> = ±0,036 m)
+    - recentrer le ZMP latéral à basse vitesse (<i>y</i><sub>zmp</sub> = ±0,036 m)
   <br>
-  - produire une trajectoire strictement symétrique exempte du biais URDF, idéalement testée sur un revêtement antidérapant
+    - produire une trajectoire strictement symétrique exempte du biais URDF, idéalement testée sur un revêtement antidérapant
   <br>
-</p>
+  
   À celles-ci s'ajoutent trois perspectives plus structurelles :
-<p>
   <br>
-   - passage d'un LIPM simple masse à un LIPM avec roue d'inertie (<em>LIPM + flywheel</em>) :</strong> le modèle actuel néglige la contribution angulaire des bras et du torse. L'ajout d'un terme de moment cinétique autour du CoM permet de modéliser et de compenser les couples réactifs qui participent à la dérive observée.</li>
+     - passage d'un LIPM simple masse à un LIPM avec roue d'inertie (<em>LIPM + flywheel</em>) :</strong> le modèle actuel néglige la contribution angulaire des bras et du torse. L'ajout d'un terme de moment cinétique autour du CoM permet de modéliser et de compenser les couples réactifs qui participent à la dérive observée.</li>
   <br>
-   - contrôleur <em>capture point</em> en complément du Preview Control :</strong> le point de capture (<em>divergent component of motion</em>) fournit une cible de placement de pied correctrice qui absorbe les perturbations résiduelles au lieu de simplement suivre la référence ZMP planifiée.</li>
+     - contrôleur <em>capture point</em> en complément du Preview Control :</strong> le point de capture (<em>divergent component of motion</em>) fournit une cible de placement de pied correctrice qui absorbe les perturbations résiduelles au lieu de simplement suivre la référence ZMP planifiée.</li>
   <br>
-   - fusion encodeurs + IMU par filtre de Kalman :</strong> en combinant les mesures articulaires et inertielles, on reconstruit une estimation plus fiable de la pose du CoM, ce qui conditionne la pertinence des deux solutions proposées en 8.1.</li>
+     - fusion encodeurs + IMU par filtre de Kalman :</strong> en combinant les mesures articulaires et inertielles, on reconstruit une estimation plus fiable de la pose du CoM, ce qui conditionne la pertinence des deux solutions proposées en 8.1.</li>
 </p>
 
 <h3>8.3 &nbsp; Conclusion</h3>
