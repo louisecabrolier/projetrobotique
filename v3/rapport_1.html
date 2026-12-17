@@ -468,27 +468,26 @@
 </ul>
 
 <h3>8.2 &nbsp; Pistes d'amélioration complémentaires</h3>
-<p>
-  Pour améliorer la stabilité sur le robot réel sans modifier le matériel ni les gains internes, les quatre actions initialement retenues sont : 
-  <br>
-    - doubler le temps de double support et ralentir modérément le simple support 
-  <br>
-    - réduire la longueur des pas et lisser les transitions ZMP par polynôme quintique C² 
-  <br>
-    - recentrer le ZMP latéral à basse vitesse (<i>y</i><sub>zmp</sub> = ±0,036 m)
-  <br>
-    - produire une trajectoire strictement symétrique exempte du biais URDF, idéalement testée sur un revêtement antidérapant
-  <br>
-  
-  À celles-ci s'ajoutent trois perspectives plus structurelles :
-  <br>
-     - passage d'un LIPM simple masse à un LIPM avec roue d'inertie (<em>LIPM + flywheel</em>) :</strong> le modèle actuel néglige la contribution angulaire des bras et du torse. L'ajout d'un terme de moment cinétique autour du CoM permet de modéliser et de compenser les couples réactifs qui participent à la dérive observée.</li>
-  <br>
-     - contrôleur <em>capture point</em> en complément du Preview Control :</strong> le point de capture (<em>divergent component of motion</em>) fournit une cible de placement de pied correctrice qui absorbe les perturbations résiduelles au lieu de simplement suivre la référence ZMP planifiée.</li>
-  <br>
-     - fusion encodeurs + IMU par filtre de Kalman :</strong> en combinant les mesures articulaires et inertielles, on reconstruit une estimation plus fiable de la pose du CoM, ce qui conditionne la pertinence des deux solutions proposées en 8.1.</li>
-</p>
 
+<p style="margin-bottom: 0;">
+  Pour améliorer la stabilité sur le robot réel sans modifier le matériel ni les gains internes, les quatre actions initialement retenues sont :
+</p>
+<ul style="list-style-type: none; margin-top: 0; margin-bottom: 1em; padding-left: 1.5em;">
+  <li>- doubler le temps de double support et ralentir modérément le simple support</li>
+  <li>- réduire la longueur des pas et lisser les transitions ZMP par polynôme quintique C²</li>
+  <li>- recentrer le ZMP latéral à basse vitesse (<i>y</i><sub>zmp</sub> = ±0,036 m)</li>
+  <li>- produire une trajectoire strictement symétrique exempte du biais URDF, idéalement testée sur un revêtement antidérapant</li>
+</ul>
+
+<p style="margin-bottom: 0;">
+  À celles-ci s'ajoutent trois perspectives plus structurelles :
+</p>
+<ul style="list-style-type: none; margin-top: 0; padding-left: 1.5em;">
+  <li>- passage d'un LIPM simple masse à un LIPM avec roue d'inertie (<em>LIPM + flywheel</em>) : le modèle actuel néglige la contribution angulaire des bras et du torse. L'ajout d'un terme de moment cinétique autour du CoM permet de modéliser et de compenser les couples réactifs qui participent à la dérive observée.</li>
+  <li>- contrôleur <em>capture point</em> en complément du Preview Control : le point de capture (<em>divergent component of motion</em>) fournit une cible de placement de pied correctrice qui absorbe les perturbations résiduelles au lieu de simplement suivre la référence ZMP planifiée.</li>
+  <li>- fusion encodeurs + IMU par filtre de Kalman : en combinant les mesures articulaires et inertielles, on reconstruit une estimation plus fiable de la pose du CoM, ce qui conditionne la pertinence des deux solutions proposées en 8.1.</li>
+</ul>
+  
 <h3>8.3 &nbsp; Conclusion</h3>
 <p>
   La chaîne complète a été validée avec succès. En simulation, le robot parcourt 14,8 cm en ligne droite avec 0,0 ° de dérive (RMSE = 0,0203 rad), et le robot réel parvient à exécuter les premiers pas malgré l'usure et le sol lisse. Les deux nouvelles corrections proposées en 8.1, couplées aux pistes d'amélioration ci-dessus, offrent un chemin clair pour supprimer la dérive résiduelle sans modification matérielle du Darwin-OP.
