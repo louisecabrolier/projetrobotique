@@ -196,25 +196,24 @@ y_zmp_support = 0.047     # Cible ZMP centrée sous la semelle (semelle de 0.014
 # k=0 : double support départ, k=1 : appui droit sur place (lève pied gauche -> pas 1), ...
 steps = [
     # (x_zmp, y_zmp, support_side)  support_side: 0=DS, -1=Right, +1=Left
-    (0.0 * stride_x,  0.000,          0),  # 0: Position de base centrée
-    (0.0 * stride_x, -y_zmp_support, -1),  # 1: Appui pied droit (pied gauche avance à 1*stride)
-    (1.0 * stride_x,  y_zmp_support, +1),  # 2: Appui pied gauche (pied droit avance à 2*stride)
-    (2.0 * stride_x, -y_zmp_support, -1),  # 3: Appui pied droit (pied gauche avance à 3*stride)
-    (3.0 * stride_x,  y_zmp_support, +1),  # 4: Appui pied gauche (pied droit avance à 4*stride)
-    (4.0 * stride_x, -y_zmp_support, -1),  # 5: Appui pied droit (pied gauche avance à 5*stride)
-    (5.0 * stride_x,  y_zmp_support, +1),  # 6: Appui pied gauche (pied droit rejoint à 5*stride)
+    (0.0 * stride_x,  0.000,          0),  # 0: Position de base centrée 
+    (1.0 * stride_x,  y_zmp_support, +1),  # 2: Appui pied gauche 
+    (2.0 * stride_x, -y_zmp_support, -1),  # 3: Appui pied droit 
+    (3.0 * stride_x,  y_zmp_support, +1),  # 4: Appui pied gauche 
+    (4.0 * stride_x, -y_zmp_support, -1),  # 5: Appui pied droit 
+    (5.0 * stride_x,  y_zmp_support, +1),  # 6: Appui pied gauche 
     (5.0 * stride_x, -y_zmp_support, -1),  # 7: Stabilisation bref appui droit -> retour centre
     (5.0 * stride_x,  0.000,          0),  # 8: Arrêt final centré
 ]
 
 footsteps_zmp = np.array([
     [0.0 * stride_x,  0.000],          # 0: Départ double support
-    [0.0 * stride_x, -y_zmp_support],  # 1: Appui droit (pas 1 : gauche -> 1*stride)
-    [1.0 * stride_x,  y_zmp_support],  # 2: Appui gauche (pas 2 : droit -> 2*stride)
-    [2.0 * stride_x, -y_zmp_support],  # 3: Appui droit (pas 3 : gauche -> 3*stride)
-    [3.0 * stride_x,  y_zmp_support],  # 4: Appui gauche (pas 4 : droit -> 4*stride)
-    [4.0 * stride_x, -y_zmp_support],  # 5: Appui droit (pas 5 : gauche -> 5*stride)
-    [5.0 * stride_x,  y_zmp_support],  # 6: Appui gauche (pas 6 : droit -> 5*stride, alignement)
+    [0.0 * stride_x, -y_zmp_support],  # 1: Appui droit 
+    [1.0 * stride_x,  y_zmp_support],  # 2: Appui gauche 
+    [2.0 * stride_x, -y_zmp_support],  # 3: Appui droit 
+    [3.0 * stride_x,  y_zmp_support],  # 4: Appui gauche
+    [4.0 * stride_x, -y_zmp_support],  # 5: Appui droit
+    [5.0 * stride_x,  y_zmp_support],  # 6: Appui gauche 
     [5.0 * stride_x,  0.000],          # 7: Arrêt centré double support
 ])
 
@@ -378,7 +377,7 @@ for k in range(N_sim):
         com_des_xy, foot_r[k], foot_l[k]
     )
 
-# Vérification de continuité et limites articulaires
+# Vérification de continuité et limites
 max_dq = np.max(np.abs(np.diff(Q, axis=0))) / dt
 print(f"Vitesse articulaire max : {max_dq:.3f} rad/s (limite MX-28 : 5.65 rad/s)")
 print(f"Position initiale (base) Q[0] R : {np.round(Q[0, 0:6], 4)}")
