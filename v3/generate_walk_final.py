@@ -5,9 +5,6 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-# ==============================================================================
-# 1. CHARGEMENT DU MODELE URDF (FK & CoM MULTICORPS EXACTS)
-# ==============================================================================
 URDF_PATH = "/home/varennes/Bureau/robotdarwin/gei845_ws/src/darwin_description/urdf/darwin.urdf"
 
 def rot_x(a):
@@ -104,32 +101,29 @@ class DarwinKinematics:
 
 darwin_kin = DarwinKinematics(URDF_PATH)
 
-# ==============================================================================
-# 2. PARAMETRES GEOMETRIQUES EXACTS DU DARWIN-OP (darwin.urdf)
-# ==============================================================================
-dt = 0.01              # 100 Hz (imposé par dynamic_main.cpp / darwin_control.yaml)
+# Paramètres de Darwin
+
+dt = 0.01              # 100 Hz
 g = 9.81
 
 L1 = 0.093             # Longueur cuisse (m)
 L2 = 0.093             # Longueur tibia (m)
-foot_height = 0.0335   # Hauteur cheville -> semelle (m)
-HIP_X = -0.005         # Offset X hanche dans MP_BODY (m)
+foot_height = 0.0335   # Hauteur cheville-semelle (m)
+HIP_X = -0.005         # Offset X hanche (m)
 HIP_Y = 0.037          # Demi-écartement des hanches (m)
-HIP_Z = -0.122202      # Offset Z hanche dans MP_BODY (m)
+HIP_Z = -0.122202      # Offset Z hanche (m)
 SOLE_Y_OFFSET = 0.0105 # Centre semelle décalé vers l'extérieur de 1.05 cm vs cheville
 
 # Posture de base (genoux fléchis, hauteur bassin constante)
 # À q=0 : z_body_sol = 0.122202 + 0.186 + 0.0335 = 0.3417 m
-# En flexion : distance hanche-cheville = 0.166 m (genou ~ 0.94 rad -> bien loin de la singularité)
+# En flexion : distance hanche-cheville = 0.166 m (genou environ 0.94 rad -> bien loin de la singularité)
+
 hip_to_ankle_z = 0.166
-z_body = -HIP_Z + hip_to_ankle_z + foot_height  # ~ 0.3217 m au-dessus du sol
+z_body = -HIP_Z + hip_to_ankle_z + foot_height  # environ 0.3217 m au-dessus du sol
 
 # Hauteur effective du CoM pour le modèle LIPM (vérifiée via URDF : z_body - 0.10 m)
 zc = z_body - 0.098  # ~ 0.2237 m
 
-# ==============================================================================
-# 3. CINEMATIQUE INVERSE ANALYTIQUE EXACTE (VERIFIEE A < 1e-6 m SUR L'URDF)
-# ==============================================================================
 def solve_ik_leg(p_ankle_in_body, side):
     """
     p_ankle_in_body : position cible [x, y, z] de la cheville dans le repère MP_BODY
@@ -194,9 +188,6 @@ def solve_whole_body_ik_with_com(com_des_xy, foot_r_world, foot_l_world):
 
     return q12, p_body, com_world
 
-# ==============================================================================
-# 4. PLANIFICATION DES EMPREINTES ET DU ZMP DE REFERENCE (6 PAS EN LIGNE DROITE)
-# ==============================================================================
 stride_x = 0.035          # 3.0 cm par pas (dynamiquement très stable)
 y_foot_ankle = HIP_Y      # Position Y des chevilles au sol (±0.037 m)
 y_zmp_support = 0.047     # Cible ZMP centrée sous la semelle (semelle de 0.0145 à 0.0805 m)
@@ -215,7 +206,7 @@ steps = [
     (5.0 * stride_x, -y_zmp_support, -1),  # 7: Stabilisation bref appui droit -> retour centre
     (5.0 * stride_x,  0.000,          0),  # 8: Arrêt final centré
 ]
-# En fait pour 6 pas propres, on s'arrête dès que le pied droit rejoint à 5*stride (6 pas au total) :
+
 footsteps_zmp = np.array([
     [0.0 * stride_x,  0.000],          # 0: Départ double support
     [0.0 * stride_x, -y_zmp_support],  # 1: Appui droit (pas 1 : gauche -> 1*stride)
@@ -260,9 +251,8 @@ zmp_ref_x = np.concatenate(zmp_x_list)
 zmp_ref_y = np.concatenate(zmp_y_list)
 N_total = len(zmp_ref_x)
 
-# ==============================================================================
-# 5. CONTROLEUR PREDICTIF (PREVIEW CONTROL - KAJITA CHAP. 4)
-# ==============================================================================
+# Contrôleur
+
 A = np.array([
     [1.0, dt,  0.5 * dt**2],
     [0.0, 1.0, dt],
@@ -323,9 +313,8 @@ for k in range(N_sim - 1):
 zmp_real_x[-1] = (C @ com_x[:, -1])[0]
 zmp_real_y[-1] = (C @ com_y[:, -1])[0]
 
-# ==============================================================================
-# 6. TRAJECTOIRES DES PIEDS (CUBIQUE EN X/Y, DEGRE 4 EN Z <= 0.03 m)
-# ==============================================================================
+# Trajectoire des pieds
+
 Z_pied = 0.016  # Hauteur de levée du pied (1.8 cm < 3.0 cm)
 
 foot_r = np.zeros((N_sim, 3))
@@ -379,9 +368,6 @@ if idx < N_sim:
     foot_r[idx:] = [curr_r[0], curr_r[1], 0.0]
     foot_l[idx:] = [curr_l[0], curr_l[1], 0.0]
 
-# ==============================================================================
-# 7. RESOLUTION IK CORPS COMPLET AVEC COMPENSATION DU CoM URDF
-# ==============================================================================
 Q = np.zeros((N_sim, 12))
 pelvis_traj = np.zeros((N_sim, 3))
 com_actual_traj = np.zeros((N_sim, 3))
@@ -399,13 +385,8 @@ print(f"Position initiale (base) Q[0] R : {np.round(Q[0, 0:6], 4)}")
 print(f"Position initiale (base) Q[0] L : {np.round(Q[0, 6:12], 4)}")
 print(f"Erreur max CoM multicorps vs LIPM : {np.max(np.abs(com_actual_traj[:, :2] - np.column_stack([com_x[0], com_y[0]]))):.2e} m")
 
-# ==============================================================================
-# 8. EXPORTATION VERS dynamic_test.txt (FORMAT EXACT POUR dynamic_main.cpp)
-# ==============================================================================
-# Rappel dynamic_main.cpp :
-#   ligne 0 : col0 = sizet (nombre total de lignes), col1..12 = posture initiale (goalPos sur 5s)
-#   ligne 1 : col0 = temp (dt = 0.01), col1..12 = posture initiale
-#   lignes 2..sizet-1 : col0 = temps, col1..12 = angles articulaires envoyés à chaque pas
+# Exportation
+
 total_lines = N_sim + 2
 
 for out_path in [
@@ -423,9 +404,8 @@ for out_path in [
 
 print(f"Fichiers dynamic_test.txt générés ({total_lines} lignes, durée marche = {N_sim*dt:.2f} s).")
 
-# ==============================================================================
-# 9. GENERATION DES COURBES POUR LE RAPPORT
-# ==============================================================================
+# Courbes
+
 t = np.arange(N_sim) * dt
 fig, axes = plt.subplots(3, 1, figsize=(10, 11))
 
